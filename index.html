@@ -1,6 +1,9 @@
 <title>Crew Mechanics Academy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#0E1B33" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08101E" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bebas+Neue&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
 /* Crew Mechanics Academy design system (see design-system/crew-mechanics-academy/MASTER.md)
@@ -28,7 +31,7 @@
   --shadow-sm:0 1px 2px rgba(14,27,51,.06); --shadow-md:0 4px 12px rgba(14,27,51,.10);
   --hdr-bg:#0E1B33; --hdr-fg:#FFFFFF;
   /* z-index scale */
-  --z-header:10; --z-safe-band:20;
+  --z-header:10; --z-safe-band:20; --z-skip:30;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -57,11 +60,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:var(--z-safe-band);background:var(--hdr-bg)}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:inherit;text-underline-offset:3px}
-a,button,summary{cursor:pointer}
+a,button,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(14,27,51,.12)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 6px var(--navy);border-radius:var(--r-sm)}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:.98;margin:0}
 h1{font-size:clamp(3rem,9vw,5.25rem)}
-h1:focus{outline:none}
+h1:focus:not(:focus-visible){outline:none}
 ::selection{background:var(--gold);color:#0E1B33}
 h2{font-size:clamp(2rem,5vw,2.6rem)}
 h3{font-size:1.65rem}
@@ -75,6 +78,9 @@ b,strong{font-weight:700}
 .note .eyebrow{color:var(--ink);font-size:1rem}
 .num,.stage-num,.timeline .when,.topic .s,th,figcaption,.court-box figcaption,.lb-hint,.lb-cap,.crumbs,.chip,summary::before,.draft{font-variant-numeric:tabular-nums lining-nums}
 
+/* skip link: hidden until focused */
+.skip-link{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));z-index:var(--z-skip);background:var(--gold);color:#0E1B33;font-weight:700;padding:10px 16px;border-radius:var(--r-md);text-decoration:none;transform:translateY(-200%)}
+.skip-link:focus-visible{transform:none}
 /* header */
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:var(--z-header);background:var(--hdr-bg);color:var(--hdr-fg);display:flex;flex-direction:column}
 header.site .wrap{width:100%}
@@ -92,13 +98,17 @@ header.site .wrap{width:100%}
 .crumbs a.switch{color:var(--navy);background:var(--gold);padding:0 12px;border-radius:var(--r-md);font-weight:700;min-height:44px;margin-left:6px;transition:background-color .2s}
 .crumbs a.switch:hover{background:#FFD84D}
 
+html{scroll-padding-top:96px}
 main{padding-block:0 var(--s9);display:grid;gap:var(--s7)}
+main:focus{outline:none}
 @media (max-width:640px){
+  html{scroll-padding-top:16px}
   header.site{position:static}
   .bar{padding-block:var(--s2);gap:0 var(--s3)}
   .brand{font-size:1.6rem}
   .crumbs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;font-size:.9rem}
   .crumbs > *{flex:none}
+  .crumbs > [aria-current]{min-width:0}
   .crumbs a.switch{margin-left:auto}
 }
 
@@ -133,7 +143,7 @@ main:has(> .picker){padding-bottom:var(--s8)}
 .topics{display:grid;padding:var(--s2) var(--s5) var(--s3)}
 .topic{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:48px;padding-block:var(--s2);border-bottom:1px solid var(--soft);text-decoration:none;color:var(--ink);min-width:0}
 .topic:last-child{border-bottom:0}
-.topic .t{font-weight:700;font-size:1.0625rem;line-height:1.3;text-wrap:pretty}
+.topic .t{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:1.0625rem;line-height:1.3;text-wrap:pretty}
 a.topic:hover .t{color:var(--accent);text-decoration:underline}
 .topic .s{font-family:var(--data);font-size:.875rem;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .topic .s.ready{color:var(--ready)}
@@ -277,13 +287,13 @@ details p b{color:var(--ink)}
 
 /* lightbox */
 .court-box img,.court-box svg{cursor:zoom-in}
-dialog.lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:#fff;background:#08101E;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--s3);padding:calc(14px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+dialog.lightbox{overscroll-behavior:contain;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:#fff;background:#08101E;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--s3);padding:calc(14px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
 .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);color:#fff;padding-bottom:var(--s3);border-bottom:4px solid #C8102E}
 .lb-title{font-family:var(--display);font-size:2rem;line-height:1}
 .lb-hint{font-family:var(--data);font-size:.9rem;color:#B9C3D6}
 .lb-close{background:#fff;color:#0E1B33;border:0;border-radius:8px;min-height:44px;padding:0 18px;font:700 1rem var(--body);cursor:pointer;flex:none;transition:background-color .2s,color .2s}
 .lb-close:hover{background:#C8102E;color:#fff}
-.lb-stage{overflow:auto;display:grid;place-items:center;min-height:0}
+.lb-stage{overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;min-height:0}
 .lb-stage img{display:block;max-width:100%;max-height:calc(100dvh - 200px);object-fit:contain;background:#fff;border-radius:8px}
 .lb-stage svg{display:block;width:min(100%,960px);height:auto;max-height:100%;background:var(--surface);border-radius:8px}
 .lb-stage.full{place-items:start}
@@ -292,6 +302,7 @@ dialog.lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max
 body.lb-open{overflow:hidden}
 dialog.lightbox:not([open]),.lb-hint[hidden]{display:none!important}
 dialog.lightbox::backdrop{background:#08101E}
+.zoom:hover img,.zoom:hover svg{outline:2px solid var(--accent);outline-offset:2px}
 .zoom{display:block;width:100%;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in;border-radius:var(--r-md)}
 .lb-zoom{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px}
 .lb-stage.full .lb-zoom{cursor:zoom-out}
@@ -327,14 +338,15 @@ dialog.lightbox::backdrop{background:#08101E}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site">
   <div class="stripes" aria-hidden="true"></div>
   <div class="wrap bar">
-    <a class="brand" href="#home">Crew Mechanics Academy</a>
+    <a class="brand" href="#home" translate="no">Crew Mechanics Academy</a>
     <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
   </div>
 </header>
-<div class="wrap"><main id="app"></main></div>
+<div class="wrap"><main id="app" tabindex="-1" aria-label="Content"></main></div>
 
 <script>
 (function(){
@@ -454,7 +466,7 @@ function crewSVG(refs, label){
 /* ---------- PCA content ---------- */
 var PCA = {
   two:{
-    principle:"Two officials split the half court so every player is watched by someone. The Lead takes the area near the basket; the Trail takes the perimeter. Referee your area, not the ball.",
+    principle:"2 officials split the half court so every player is watched by someone. The Lead takes the area near the basket; the Trail takes the perimeter. Referee your area, not the ball.",
     caption:"The Lead's area (orange) covers the lane and the Lead's side below the free throw line extended. The Trail's area (blue) covers the rest of the half court. Cones show where each official is looking.",
     officials:[
       ["L","Lead","On the endline, outside the lane on the side opposite the Trail. Watches the post and low area."],
@@ -483,7 +495,7 @@ var PCA = {
     ]
   },
   three:{
-    principle:"Three officials split the half court into three areas so each one watches fewer players from a better angle. The Center adds a second look from the opposite side of the floor.",
+    principle:"3 officials split the half court into three areas so each one watches fewer players from a better angle. The Center adds a second look from the opposite side of the floor.",
     caption:"Ball on the Trail's side with the Lead positioned ball side. Coverage areas shift when the Lead rotates.",
     officials:[
       ["L","Lead","On the endline, ball side of the lane. Watches the lane and the low post."],
@@ -499,7 +511,7 @@ var PCA = {
       "Each official is responsible for every player in their area, with or without the ball.",
       "A play that starts in your area is yours to the finish.",
       "When the ball is in the Center's area, the Lead may rotate across to the ball side. The Trail then becomes the new Center and the Center becomes the new Trail.",
-      "Two officials should not be watching the same matchup. If you are both on it, someone has left an area open."
+      "2 officials should not be watching the same matchup. If you are both on it, someone has left an area open."
     ],
     miss:[
       "Center watching the ball on the far wing instead of the weak-side post.",
@@ -519,7 +531,7 @@ var PCA = {
 /* ---------- Before the Game content ---------- */
 var BEFORE = {
   two:{
-    principle:"The game starts in the locker room. Two officials cover a lot of floor with no third set of eyes, so you need to settle every responsibility before the ball goes up. Nothing should surprise either official.",
+    principle:"The game starts in the locker room. 2 officials cover a lot of floor with no third set of eyes, so you need to settle every responsibility before the ball goes up. Nothing should surprise either official.",
     caption:"A two-person crew working through the pregame conference before taking the floor.",
     officials:[
       ["R","Referee","The crew chief. Leads the pregame conference, makes the final call on equipment and game administration, and is the main point of contact for game management."],
@@ -616,7 +628,7 @@ var ONCOURT = {
       "Turning the captains' meeting into a rules clinic."
     ],
     quiz:[
-      ["During warm-ups, where are the two officials?","<b>On the sideline opposite the table.</b> Each official watches the team warming up on their half."],
+      ["During warm-ups, where are the 2 officials?","<b>On the sideline opposite the table.</b> Each official watches the team warming up on their half."],
       ["The Referee goes to the table. What does the Umpire do?","<b>Watches both teams.</b> The Umpire moves to the middle of the sideline and covers the whole floor until the Referee returns."],
       ["At the captains' meeting, what does the Referee ask the head coaches to confirm?","<b>Their players are legally uniformed and equipped.</b> The Referee also reminds everyone about sportsmanship."]
     ]
@@ -631,15 +643,15 @@ var JUMP = {
     stages:[
       {title:"Crew Positions", sub:"The Referee tosses from the side opposite the table. The Umpire stands on the table-side sideline at the division line.",
        photo:["jb-photo.jpg","The Referee prepares to toss with both jumpers in the center circle. The Umpire is on the far sideline near the table, signaling ready."],
-       diagram:["jb-positions.jpg","Starting positions for the opening tip. The Referee is on the circle facing the table, the Umpire is on the sideline at the division line, and the eight non-jumpers are spread around the circle."],
+       diagram:["jb-positions.jpg","Starting positions for the opening tip. The Referee is on the circle facing the table, the Umpire is on the sideline at the division line, and the 8 non-jumpers are spread around the circle."],
        roles:[
         ["R","Referee",["Tosses the ball.","Stands on the center circle on the side opposite the table, facing the table.","Watches the jumpers and the toss."]],
-        ["U","Umpire",["Stands on the sideline in front of the table at the division line.","Watches the eight non-jumpers around the circle.","Signals the timer to start the clock when the ball is legally tapped."]]
+        ["U","Umpire",["Stands on the sideline in front of the table at the division line.","Watches the 8 non-jumpers around the circle.","Signals the timer to start the clock when the ball is legally tapped."]]
        ],
        points:[
         "Each jumper stands in the half of the center circle nearest their own basket.",
         "Non-jumpers stay off the center circle until the ball leaves the tosser's hands.",
-        "Teammates may not take two spots next to each other around the circle if an opponent wants one of them.",
+        "Teammates may not take 2 spots next to each other around the circle if an opponent wants one of them.",
         "The Umpire takes the sideline spot so they can see the whole circle and get ahead of play in either direction."
        ]},
       {title:"Jump Ball Procedures", sub:"The toss, the tap, and how the crew moves once a team gains control.",
@@ -722,7 +734,7 @@ var LINES = {
     miss:[
       "Calling a partner's line from across the floor when they had a clear look.",
       "Pointing a direction before you know who touched the ball last.",
-      "Two officials giving opposite directions on the same play.",
+      "2 officials giving opposite directions on the same play.",
       "Standing on the line instead of off the court where you can see it.",
       "Forgetting that line responsibilities change after a switch."
     ],
@@ -780,7 +792,7 @@ var THROW = {
         ["Held ball with alternating possession","Designated spot based on ball location, subject to special provisions"],
         ["Time-out while a player controls the ball inbounds","Designated spot based on ball location"],
         ["Double foul with point-of-interruption throw-in","Designated spot based on ball location"],
-        ["Ball goes out of bounds","<b>Nearest spot where the ball crossed the boundary</b>, not automatically one of the eight spots"]
+        ["Ball goes out of bounds","<b>Nearest spot where the ball crossed the boundary</b>, not automatically one of the 8 spots"]
        ]},
        exceptions:{title:"Important exceptions", items:[
         ["Out-of-bounds violations","Administer at the nearest boundary location where the ball went out, rather than automatically moving to a designated 28-foot or end-line spot."],
@@ -788,7 +800,7 @@ var THROW = {
         ["Technical, intentional and flagrant fouls","Apply their specific penalty provisions; do not automatically use the nearest designated spot."],
         ["Start of a quarter","The alternating-possession throw-in is administered at the division line opposite the scorer\'s table."]
        ]},
-       figs:[["foul-admin.jpg","Fouls in the frontcourt: a foul inside the 3-point arc (red) goes to the closest 3-foot mark on the endline. A foul outside the arc (blue) goes to the closest 28-foot mark on the sideline. That gives eight throw-in spots on the court.","Common Foul Before Bonus"],["held-ball-admin.jpg","Held ball: the team the possession arrow points to gets the ball. If the ball was inside the 3-point arc, the throw-in is at the closest 3-foot mark on the endline. If it was outside the arc, the throw-in is at the closest 28-foot mark on the sideline.","Held Ball"],["violation-admin.jpg","Violation: the other team gets the ball. If the violation was inside the 3-point arc, the throw-in is at the closest 3-foot mark on the endline. If it was outside the arc, the throw-in is at the closest 28-foot mark on the sideline. Out-of-bounds violations are the exception: the throw-in is at the spot where the ball went out.","Violation"],["oob-spots.jpg","Out-of-bounds plays: each basketball marks a possible throw-in spot. The thrower stands out of bounds at the spot nearest where the ball went out, on any sideline or endline, but never directly behind the backboard.","Out of bounds"],["throwin-spots.jpg","Special spots: after a made basket or a made last free throw, the thrower may run the endline. Otherwise the throw-in is at a designated spot, such as the spot nearest a foul.","Special spots"],["tech-throwin.jpg","Technical foul: after the free throws, the throw-in is at the division line on the side opposite the scorer's table. The Trail administers the throw-in.","Technical foul"]],
+       figs:[["foul-admin.jpg","Fouls in the frontcourt: a foul inside the 3-point arc (red) goes to the closest 3-foot mark on the endline. A foul outside the arc (blue) goes to the closest 28-foot mark on the sideline. That gives 8 throw-in spots on the court.","Common Foul Before Bonus"],["held-ball-admin.jpg","Held ball: the team the possession arrow points to gets the ball. If the ball was inside the 3-point arc, the throw-in is at the closest 3-foot mark on the endline. If it was outside the arc, the throw-in is at the closest 28-foot mark on the sideline.","Held Ball"],["violation-admin.jpg","Violation: the other team gets the ball. If the violation was inside the 3-point arc, the throw-in is at the closest 3-foot mark on the endline. If it was outside the arc, the throw-in is at the closest 28-foot mark on the sideline. Out-of-bounds violations are the exception: the throw-in is at the spot where the ball went out.","Violation"],["oob-spots.jpg","Out-of-bounds plays: each basketball marks a possible throw-in spot. The thrower stands out of bounds at the spot nearest where the ball went out, on any sideline or endline, but never directly behind the backboard.","Out of bounds"],["throwin-spots.jpg","Special spots: after a made basket or a made last free throw, the thrower may run the endline. Otherwise the throw-in is at a designated spot, such as the spot nearest a foul.","Special spots"],["tech-throwin.jpg","Technical foul: after the free throws, the throw-in is at the division line on the side opposite the scorer's table. The Trail administers the throw-in.","Technical foul"]],
               points:[
         "A throw-in spot is never directly behind the backboard. Move it to the nearer free throw lane line extended.",
         "Pick the spot before you hand over the ball, and point to it clearly.",
@@ -803,13 +815,13 @@ var THROW = {
         "Start a visible 5-second count as soon as the ball is at the thrower's disposal.",
         "Signal the timer to start the clock when the ball is touched inbounds."
        ]},
-      {title:"Throw-In Coverage Responsibilities", sub:"Two officials split the throw-in: one has the thrower, one has everyone else.",
+      {title:"Throw-In Coverage Responsibilities", sub:"2 officials split the throw-in: one has the thrower, one has everyone else.",
        roles:[
         ["A","Administering official",["The thrower, the boundary line, and the 5-second count.","The spot: the thrower must not leave it before releasing the ball.","Defenders breaking the boundary plane."]],
         ["N","Non-administering official",["The players on the court, especially screens and contact away from the ball.","Where the pass is going and who touches it first.","Starting the clock if they have the better look at the first touch."]]
        ],
        points:[
-        "Box in the players: position so that all ten players are between the two officials.",
+        "Box in the players: position so that all 10 players are between the 2 officials.",
         "Watch the players, not the thrower, if you are not administering.",
         "The roles above go with the job, not the position. Whichever official administers the throw-in takes the left card."
        ]},
@@ -955,7 +967,7 @@ function pressSVG(){
 }
 var PRESS = {
   two:{
-    principle:"Pressure defense spreads ten players over the whole floor. With only two officials, the crew has to slow down, stay wide, and keep every player between them until the press is broken.",
+    principle:"Pressure defense spreads 10 players over the whole floor. With only 2 officials, the crew has to slow down, stay wide, and keep every player between them until the press is broken.",
     stages:[
       {title:"Recognizing the Press", sub:"Read the defense before the ball is put in play.",
        points:[
@@ -965,7 +977,7 @@ var PRESS = {
         "Count players before the throw-in. Pressure situations often follow substitutions."
        ]},
       {title:"Positioning Against Pressure", sub:"Box in the players. The Trail stays with the ball; the Lead stays ahead of it.",
-       figs:[["backcourt-press-2p.jpg","Against a backcourt press, the Trail stays with the thrower, the ball, and the trap (blue). The Lead holds on the opposite sideline, ahead of the ball, and watches the players away from the trap (green), so all ten players are between the officials.","Backcourt press"]],
+       figs:[["backcourt-press-2p.jpg","Against a backcourt press, the Trail stays with the thrower, the ball, and the trap (blue). The Lead holds on the opposite sideline, ahead of the ball, and watches the players away from the trap (green), so all 10 players are between the officials.","Backcourt press"]],
        roles:[
         ["T","Trail",["The thrower, the ball handler, and any trap near the ball.","The 10-second count in the backcourt.","Backcourt violations and the division line."]],
         ["L","Lead",["Players ahead of the ball and in the frontcourt.","Long passes over the press.","Off-ball contact away from the trap."]]
@@ -991,7 +1003,7 @@ var PRESS = {
        ]}
     ],
     miss:[
-      "The Lead running to the frontcourt endline while the press is still on, leaving the Trail alone with ten players.",
+      "The Lead running to the frontcourt endline while the press is still on, leaving the Trail alone with 10 players.",
       "Both officials watching the trap and no one watching players ahead of the ball.",
       "Officials drifting into the middle of the floor and getting in passing lanes.",
       "A 10-second count that no one can see.",
@@ -1020,7 +1032,7 @@ function shootLeadSVG(){
 }
 var SHOOT = {
   two:{
-    principle:"The official whose area the shot starts in has the shooter from the start of the motion until the shooter lands. The other official has the rebounding action. Two officials, two jobs, one whistle.",
+    principle:"The official whose area the shot starts in has the shooter from the start of the motion until the shooter lands. The other official has the rebounding action. 2 officials, 2 jobs, 1 whistle.",
     stages:[
       {title:"Shooter Responsibilities", sub:"Stay with the shooter until the play is over.",
        points:[
@@ -1127,11 +1139,11 @@ var DRIVES = {
         ["Vertical plane","A defender who jumps straight up within their own vertical plane is entitled to that space. Contact from moving into the space is the offensive player's responsibility."],
         ["Contact after position","A defender who has legal position and is hit in the torso has drawn a charge. Contact from a defender who is still moving forward or sideways into the path is a block."]
        ]},
-      {title:"Double Whistles", sub:"Two officials, one call.",
+      {title:"Double Whistles", sub:"2 officials, 1 call.",
        points:[
         "On a block/charge in the lane, both officials may see it. Make eye contact before giving a signal.",
         "The official with the drive usually has the best look. Give them the call unless you saw something they could not.",
-        "Never give opposite signals. If two officials signal differently, come together and settle on one call.",
+        "Never give opposite signals. If 2 officials signal differently, come together and settle on one call.",
         "Agree in the pregame how your crew handles a double whistle on a drive."
        ]}
     ],
@@ -1190,7 +1202,7 @@ var THREE = {
        ]},
       {title:"Fouls on 3-Point Attempts", sub:"Free throws depend on whether the try went in.",
        cards:[
-        ["Try missed","A shooter fouled on an unsuccessful 3-point try gets three free throws."],
+        ["Try missed","A shooter fouled on an unsuccessful 3-point try gets 3 free throws."],
         ["Try made","If the try goes in, the basket counts and the shooter gets one free throw."],
         ["Landing space","Defenders who close out under a shooter's landing are responsible for the contact. Stay with the shooter until both feet are down."]
        ]}
@@ -1294,7 +1306,7 @@ var REPORTING = {
       {title:"Partner Duties", sub:"The non-calling official keeps control while the report is made.",
        roles:[
         ["A","Calling official",["Freezes the play, signals the foul, and reports to the table.","Moves to the new position after reporting."]],
-        ["N","Non-calling official",["Watches all ten players while the report is made.","Takes the ball and moves toward the spot for the free throws or throw-in.","Checks the table for substitutes."]]
+        ["N","Non-calling official",["Watches all 10 players while the report is made.","Takes the ball and moves toward the spot for the free throws or throw-in.","Checks the table for substitutes."]]
        ],
        points:[
         "The roles above go with the job, not the position. Whoever calls the foul reports it.",
@@ -1311,7 +1323,7 @@ var REPORTING = {
     quiz:[
       ["What is the first signal after the whistle on a foul?","<b>A closed fist</b> to stop the clock."],
       ["In what order is a foul reported?","<b>Team color, player number, type of foul, then the result.</b>"],
-      ["What does the non-calling official do during the report?","<b>Watches all ten players</b> and gets ready to administer the next free throw or throw-in."]
+      ["What does the non-calling official do during the report?","<b>Watches all 10 players</b> and gets ready to administer the next free throw or throw-in."]
     ]
   }
 };
@@ -1321,7 +1333,7 @@ var SWITCHING = {
     stages:[
       {title:"When to Switch", sub:"Switching is the normal mechanic after a foul.",
        points:[
-        "After the calling official reports a foul, the two officials usually trade positions: the Lead becomes the Trail, and the Trail becomes the Lead.",
+        "After the calling official reports a foul, the 2 officials usually trade positions: the Lead becomes the Trail, and the Trail becomes the Lead.",
         "The calling official goes to the new position. The non-calling official adjusts to the other position.",
         "Switching keeps the calling official away from the bench of the team that was penalized.",
         "Follow the current NFHS manual for any exceptions, and agree in the pregame how your crew handles them."
@@ -1519,7 +1531,9 @@ var OVERTIME = {
 };
 
 /* ---------- views ---------- */
+if(!document.documentElement.lang) document.documentElement.lang = "en";
 var app = document.getElementById("app"), crumbs = document.getElementById("crumbs");
+document.querySelector(".skip-link").addEventListener("click", function(e){ e.preventDefault(); app.focus(); });
 function esc(t){return t}
 
 function viewHome(){
@@ -1528,8 +1542,8 @@ function viewHome(){
     '<h1>Pick your crew size</h1>'+
     '<p>Every page in the academy is written for one crew size. Choose the game you are preparing for, and you can switch any time.</p></section>'+
     '<section class="picker">'+
-      crewCard("two","2","Two officials","Lead and Trail. Wider coverage areas, more ground to cover, and switching after fouls.","mini2")+
-      crewCard("three","3","Three officials","Lead, Center, and Trail. Smaller areas, a second look from the opposite side, and rotation.","mini3")+
+      crewCard("two","2","2 officials","Lead and Trail. Wider coverage areas, more ground to cover, and switching after fouls.","mini2")+
+      crewCard("three","3","3 officials","Lead, Center, and Trail. Smaller areas, a second look from the opposite side, and rotation.","mini3")+
     '</section>';
 }
 function crewCard(id,n,sub,txt,mini){
@@ -1540,9 +1554,9 @@ function crewCard(id,n,sub,txt,mini){
 
 function setCrumbs(track, topicName){
   var t = TRACKS[track];
-  var h = '<a class="home" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg>Home</a><span class="sep">/</span>';
+  var h = '<a class="home" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg>Home</a><span class="sep" aria-hidden="true">/</span>';
   h += '<a class="badge" href="#'+track+'">'+t.name+'</a>';
-  if(topicName) h += '<span class="sep">/</span><span>'+topicName+'</span>';
+  if(topicName) h += '<span class="sep" aria-hidden="true">/</span><span aria-current="page">'+topicName+'</span>';
   var target = topicName ? "#"+t.other+"-"+currentTopic : "#"+t.other;
   h += '<a class="switch" href="'+target+'">Switch to '+TRACKS[t.other].name+'</a>';
   crumbs.innerHTML = h;
@@ -1588,7 +1602,7 @@ function viewPCA(track){
   h += '<section class="section"><h2>Common mistakes</h2><ul class="list miss">'+c.miss.map(function(r){return '<li><span>'+r+'</span></li>'}).join("")+'</ul></section>';
   h += '<section class="note"><span class="eyebrow">IAABO vs NFHS</span><p>IAABO teaches from the NFHS officials manual, so coverage areas are the same. Add any emphasis from your board\'s interpreter here.</p></section>';
   h += '<section class="section"><h2>Check yourself</h2><div class="quiz">'+c.quiz.map(function(q,i){return '<details id="q-'+track+'-'+i+'"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("")+'</div></section>';
-  h += '<nav class="pager"><a class="btn" href="#'+track+'">All '+t.name+' topics</a><a class="btn primary" href="#'+t.other+'-pca">Compare: '+TRACKS[t.other].name+' PCA</a></nav>';
+  h += '<nav class="pager" aria-label="Topic navigation"><a class="btn" href="#'+track+'">All '+t.name+' topics</a><a class="btn primary" href="#'+t.other+'-pca">Compare: '+TRACKS[t.other].name+' PCA</a></nav>';
   return h;
 }
 
@@ -1598,7 +1612,7 @@ function viewBefore(track){
   var h = '<section class="hero"><span class="eyebrow">Game prep</span><h1>Before the Game</h1>'+
     '<p class="principle">'+c.principle+'</p></section>';
   h += '<p class="draft">Draft content for review. Check each point against the current NFHS Basketball Officials Manual and your IAABO board\'s refresher before publishing.</p>';
-  h += '<section class="figure"><figure class="court-box" style="margin:0"><img src="img/pregame-conference.jpg" alt="Two officials in striped shirts discussing a whiteboard pregame agenda in a locker room"><figcaption>'+c.caption+'</figcaption></figure><div class="legend">';
+  h += '<section class="figure"><figure class="court-box" style="margin:0"><img src="img/pregame-conference.jpg" alt="2 officials in striped shirts discussing a whiteboard pregame agenda in a locker room"><figcaption>'+c.caption+'</figcaption></figure><div class="legend">';
   c.officials.forEach(function(o){ h += '<div class="key"><span class="chip '+o[0]+'">'+o[0]+'</span><b>'+o[1]+'</b><p>'+o[2]+'</p></div>'; });
   h += '</div></section>';
   h += '<section class="section"><h2>Who has what</h2><div class="table-wrap"><table><thead><tr><th>Official</th><th>Pregame conference</th><th>Equipment &amp; table</th><th>Responsible for</th></tr></thead><tbody>';
@@ -1610,7 +1624,7 @@ function viewBefore(track){
   h += '<section class="section"><h2>Common mistakes</h2><ul class="list miss">'+c.miss.map(function(r){return '<li><span>'+r+'</span></li>'}).join("")+'</ul></section>';
   h += '<section class="note"><span class="eyebrow">IAABO vs NFHS</span><p>IAABO teaches from the NFHS officials manual. Many IAABO boards also set their own arrival times and pregame expectations. Add your board\'s requirements here.</p></section>';
   h += '<section class="section"><h2>Check yourself</h2><div class="quiz">'+c.quiz.map(function(q,i){return '<details id="qb-'+track+'-'+i+'"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("")+'</div></section>';
-  h += '<nav class="pager"><a class="btn" href="#'+track+'">All '+t.name+' topics</a><a class="btn primary" href="#'+track+'-pregame">Next: On-Court Pregame</a></nav>';
+  h += '<nav class="pager" aria-label="Topic navigation"><a class="btn" href="#'+track+'">All '+t.name+' topics</a><a class="btn primary" href="#'+track+'-pregame">Next: On-Court Pregame</a></nav>';
   return h;
 }
 
@@ -1641,7 +1655,7 @@ function viewStaged(track, c, o){
   h += '<section class="section"><h2>Common mistakes</h2><ul class="list miss">'+c.miss.map(function(r){return '<li><span>'+r+'</span></li>'}).join("")+'</ul></section>';
   h += '<section class="note"><span class="eyebrow">IAABO vs NFHS</span><p>'+o.note+'</p></section>';
   h += '<section class="section"><h2>Check yourself</h2><div class="quiz">'+c.quiz.map(function(q,i){return '<details id="q-'+o.id+'-'+track+'-'+i+'"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("")+'</div></section>';
-  h += '<nav class="pager"><a class="btn" href="#'+track+'-'+o.prev[0]+'">Back: '+o.prev[1]+'</a>'+(o.next?'<a class="btn primary" href="#'+track+'-'+o.next[0]+'">Next: '+o.next[1]+'</a>':'<a class="btn primary" href="#'+track+'">All '+t.name+' topics</a>')+'</nav>';
+  h += '<nav class="pager" aria-label="Topic navigation"><a class="btn" href="#'+track+'-'+o.prev[0]+'">Back: '+o.prev[1]+'</a>'+(o.next?'<a class="btn primary" href="#'+track+'-'+o.next[0]+'">Next: '+o.next[1]+'</a>':'<a class="btn primary" href="#'+track+'">All '+t.name+' topics</a>')+'</nav>';
   return h;
 }
 
@@ -1739,7 +1753,9 @@ function route(){
   else { html = viewHome(); }
   app.innerHTML = html;
   labelTables();
+  sizeImages();
   if(typeof wrapMedia==="function") wrapMedia();
+  finishText(app);
   var h1 = app.querySelector("h1"), crumb = TRACKS[hash.split("-")[0]];
   document.title = (h1 && hash!=="home" && crumb ? h1.textContent+(currentTopic ? " · "+crumb.name : "")+" · " : "")+"Crew Mechanics Academy";
   window.scrollTo(0,0);
@@ -1747,6 +1763,41 @@ function route(){
   routed = true;
 }
 var routed = false;
+var IMG_DIMS = {"backcourt-endline-throwin.jpg":[1400,946],"backcourt-press-2p.jpg":[1400,1261],"crew-2.jpg":[478,711],"crew-3.jpg":[577,708],"drive-lead-2p.jpg":[1400,1261],"drive-trail-2p.jpg":[1400,1261],"foul-admin.jpg":[1600,813],"ft-initial-2p.jpg":[1400,1261],"ft-lead-2p.jpg":[1400,1261],"ft-trail-2p.jpg":[1400,1261],"held-ball-admin.jpg":[1600,813],"jb-backcourt.jpg":[1400,946],"jb-left.jpg":[1400,1077],"jb-photo.jpg":[1400,1120],"jb-positions.jpg":[1400,1077],"jb-right.jpg":[1400,1077],"lead-endline-throwin.jpg":[1323,1189],"lead-offball-2p.jpg":[1400,1261],"lead-sideline-throwin.jpg":[1323,1189],"lines-2p.jpg":[2356,2122],"oob-spots.jpg":[1326,986],"pca-2p.jpg":[1400,1261],"pca-areas-2p.jpg":[1400,1261],"pg-captains-diagram.jpg":[1400,1077],"pg-captains-photo.jpg":[1312,1199],"pg-table-diagram.jpg":[1400,1077],"pg-table-photo.jpg":[1254,1254],"pg-warmup-diagram.jpg":[1400,1077],"pg-warmup-photo.jpg":[1254,1254],"pregame-conference.jpg":[1400,1120],"report-call.jpg":[1312,1199],"report-table.jpg":[1400,933],"shot-lead-2p.jpg":[1400,1261],"shot-trail-2p.jpg":[1400,1261],"tech-throwin.jpg":[1400,946],"three-point-2p.jpg":[1024,922],"throwin-spots.jpg":[2448,1834],"throwin-zones.jpg":[2448,1834],"trail-offball-2p.jpg":[1400,1261],"trail-sideline-throwin.jpg":[1323,1189],"violation-admin.jpg":[1600,813]};
+function sizeImages(){
+  var first = true, firstShots = app.querySelector("#stage-1 > .shots");
+  app.querySelectorAll("img").forEach(function(img){
+    var f = (img.getAttribute("src")||"").split("/").pop(), d = IMG_DIMS[f];
+    if(d){ img.setAttribute("width", d[0]); img.setAttribute("height", d[1]); }
+    var top = (firstShots && firstShots.contains(img)) || img.closest(".figure, .pca-areas");
+    var lead = img.classList.contains("crew-photo") || (first && top);
+    if(lead){ img.removeAttribute("loading"); img.setAttribute("fetchpriority","high"); }
+    else if(!img.hasAttribute("loading")) img.setAttribute("loading","lazy");
+    if(top && !(firstShots && firstShots.contains(img))) first = false;
+  });
+}
+function finishText(root){
+  root.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-hidden","true"); });
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [], n;
+  while((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function(t){
+    if(t.parentNode.closest("svg,script,style")) return;
+    var v = t.nodeValue
+      .replace(/(\w)'(\w)/g, "$1\u2019$2")
+      .replace(/(^|[\s(\[])'/g, "$1\u2018").replace(/'/g, "\u2019")
+      .replace(/(^|[\s(\[])"/g, "$1\u201C").replace(/"/g, "\u201D")
+      .replace(/(\d) (feet|foot|ft|seconds?|minutes?)\b/g, "$1\u00A0$2");
+    if(v !== t.nodeValue) t.nodeValue = v;
+    if(/\b(IAABO|NFHS)\b/.test(t.nodeValue) && !t.parentNode.closest("[translate]")){
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/\b(IAABO|NFHS)\b/).forEach(function(part,i){
+        if(i % 2){ var sp = document.createElement("span"); sp.setAttribute("translate","no"); sp.textContent = part; frag.appendChild(sp); }
+        else if(part) frag.appendChild(document.createTextNode(part));
+      });
+      t.parentNode.replaceChild(frag, t);
+    }
+  });
+}
 function labelTables(){
   app.querySelectorAll(".table-wrap table").forEach(function(t){
     var heads = [].map.call(t.querySelectorAll("thead th"),function(th){return th.textContent});
@@ -1755,8 +1806,8 @@ function labelTables(){
 }
 /* ---------- image lightbox (native dialog) ---------- */
 var lb = document.createElement("dialog");
-lb.className = "lightbox"; lb.setAttribute("aria-label","Enlarged image");
-lb.innerHTML = '<div class="lb-bar"><div><div class="lb-title"></div><div class="lb-hint">Tap the image to zoom. Press Esc to close.</div></div><button class="lb-close" type="button" autofocus>Close</button></div><div class="lb-stage"></div><p class="lb-cap"></p>';
+lb.className = "lightbox"; lb.setAttribute("aria-labelledby","lb-title");
+lb.innerHTML = '<div class="lb-bar"><div><div class="lb-title" id="lb-title"></div><div class="lb-hint">Tap the image to zoom. Press Esc to close.</div></div><button class="lb-close" type="button">Close</button></div><div class="lb-stage"></div><p class="lb-cap"></p>';
 document.body.appendChild(lb);
 var lbStage = lb.querySelector(".lb-stage"), lbClose = lb.querySelector(".lb-close");
 function openLightbox(el){
