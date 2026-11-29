@@ -65,6 +65,7 @@ a,button,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-
 h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:.98;margin:0}
 h1{font-size:clamp(3rem,9vw,5.25rem)}
 h1:focus:not(:focus-visible){outline:none}
+h1[tabindex="-1"]:focus{outline:none;box-shadow:none}
 ::selection{background:var(--gold);color:#0E1B33}
 h2{font-size:clamp(2rem,5vw,2.6rem)}
 h3{font-size:1.65rem}
@@ -106,9 +107,9 @@ main:focus{outline:none}
   header.site{position:static}
   .bar{padding-block:var(--s2);gap:0 var(--s3)}
   .brand{font-size:1.6rem}
-  .crumbs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;font-size:.9rem}
+  .crumbs{flex-wrap:nowrap;overflow:hidden;width:100%;font-size:.9rem}
   .crumbs > *{flex:none}
-  .crumbs > [aria-current]{min-width:0}
+  .crumbs > [aria-current]{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .crumbs a.switch{margin-left:auto}
 }
 
