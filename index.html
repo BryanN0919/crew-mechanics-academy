@@ -2133,7 +2133,7 @@ ONCOURT.three = {
     principle:"Once the crew walks onto the floor, the game is under your jurisdiction. With 3 officials, every team can be watched for the whole warm-up, even while the Referee is at the table. Use the time to observe, set up the table, and meet the coaches and captains as one crew.",
     stages:[
       {title:"Arrival, Warm-Up & Observation", sub:"All 3 officials on the sideline opposite the table. Each Umpire watches one team; the Referee is between them.",
-       planned:["Warm-up positions: all 3 officials on the sideline opposite the table, each Umpire watching one team."],
+       figs:[["pg-warmup-3p.jpg","All 3 officials on the sideline opposite the table. The Referee is at the division line watching both halves; Umpire 1 and Umpire 2 each watch the team warming up on their half."]],
        roles:[
         ["R","Referee",["Takes the spot at the division line on the sideline opposite the table.","Watches both halves and the overall warm-up.","Checks the game ball and confirms it is approved before warm-ups end."]],
         ["U1","Umpire 1",["Takes a spot on the same sideline, about even with the top of the key on one half.","Watches the team warming up on that half.","Notes anything to share with the Referee before the table check."]],
@@ -2147,7 +2147,7 @@ ONCOURT.three = {
         "Learn the teams: shooters, left-handers, post players, and how each team likes to run. It will help your positioning later."
        ]},
       {title:"Scorer & Timer Instructions", sub:"The Referee goes to the table. Both Umpires stay on the floor, each still watching one team.",
-       planned:["The Referee at the table while both Umpires keep watching their teams."],
+       figs:[["pg-table-3p.jpg","The Referee goes to the scorer's table. Umpire 1 and Umpire 2 stay in their spots, so both teams are still watched."]],
        roles:[
         ["R","Referee",["Meets the scorer, timer, and shot clock operator if one is used.","Checks the scorebook for rosters, numbers, and starters.","Gives the table its instructions and confirms the horn, game clock, and possession arrow."]],
         ["U1","Umpire 1",["Stays in position on the sideline opposite the table.","Keeps watching the team on that half.","Stays ready to step in if something happens during warm-ups."]],
@@ -2160,12 +2160,12 @@ ONCOURT.three = {
         "Confirm how the table will get an official's attention without stopping live play.",
         "Keep it short and friendly. A table that feels respected will help you all night."
        ]},
-      {title:"Head Coaches & Captains' Meeting", sub:"A short meeting at the division line in front of the table, with all 3 officials.",
-       planned:["The captains' meeting in front of the table, with all 3 officials."],
+      {title:"Head Coaches & Captains' Meeting", sub:"Head coaches at the division line in front of the table, captains lined up from them, and all 3 officials.",
+       figs:[["pg-captains-3p.jpg","The head coaches and captains meet at the division line in front of the table. The Referee faces the group and leads the meeting, Each team\'s captains line up from their head coach toward the court, and Umpire 1 and Umpire 2 stand in front of the table beside the head coaches."]],
        roles:[
         ["R","Referee",["Leads the meeting and introduces the crew.","Asks each head coach to confirm their players are legally uniformed and equipped.","Reminds everyone about sportsmanship."]],
-        ["U1","Umpire 1",["Stands with the group on the table side.","Watches the group and listens.","Backs up the Referee's message without adding a second speech."]],
-        ["U2","Umpire 2",["Stands with the group on the court side.","Keeps an eye on both benches and the floor.","Backs up the Referee's message without adding a second speech."]]
+        ["U1","Umpire 1",["Stands in front of the scorer's table, beside one head coach.","Watches the group and listens.","Backs up the Referee's message without adding a second speech."]],
+        ["U2","Umpire 2",["Stands in front of the scorer's table, beside the other head coach.","Watches the group and listens.","Backs up the Referee's message without adding a second speech."]]
        ],
        points:[
         "Keep the meeting brief. Coaches and players want to get back to warming up.",
@@ -2403,7 +2403,7 @@ function route(){
   routed = true;
 }
 var routed = false;
-var IMG_DIMS = {"pca-areas-3p.jpg":[1400,1261],"drive-trail-3p.jpg":[1400,1261],"drive-center-3p.jpg":[1400,1261],"drive-endline-3p.jpg":[1400,1261],"backcourt-endline-throwin.jpg":[1400,946],"backcourt-press-2p.jpg":[1400,1261],"crew-2.jpg":[478,711],"crew-3.jpg":[577,708],"drive-lead-2p.jpg":[1400,1261],"drive-trail-2p.jpg":[1400,1261],"foul-admin.jpg":[1600,813],"ft-initial-2p.jpg":[1400,1261],"ft-lead-2p.jpg":[1400,1261],"ft-trail-2p.jpg":[1400,1261],"held-ball-admin.jpg":[1600,813],"jb-backcourt.jpg":[1400,946],"jb-left.jpg":[1400,1077],"jb-photo.jpg":[1400,1120],"jb-positions.jpg":[1400,1077],"jb-right.jpg":[1400,1077],"lead-endline-throwin.jpg":[1323,1189],"lead-offball-2p.jpg":[1400,1261],"lead-sideline-throwin.jpg":[1323,1189],"lines-2p.jpg":[2356,2122],"oob-spots.jpg":[1326,986],"pca-2p.jpg":[1400,1261],"pca-areas-2p.jpg":[1400,1261],"pg-captains-diagram.jpg":[1400,1077],"pg-captains-photo.jpg":[1312,1199],"pg-table-diagram.jpg":[1400,1077],"pg-table-photo.jpg":[1254,1254],"pg-warmup-diagram.jpg":[1400,1077],"pg-warmup-photo.jpg":[1254,1254],"pregame-conference.jpg":[1400,1120],"report-call.jpg":[1312,1199],"report-table.jpg":[1400,933],"shot-lead-2p.jpg":[1400,1261],"shot-trail-2p.jpg":[1400,1261],"tech-throwin.jpg":[1400,946],"three-point-2p.jpg":[1024,922],"throwin-spots.jpg":[2448,1834],"throwin-zones.jpg":[2448,1834],"trail-offball-2p.jpg":[1400,1261],"trail-sideline-throwin.jpg":[1323,1189],"violation-admin.jpg":[1600,813]};
+var IMG_DIMS = {"pg-warmup-3p.jpg":[1400,940],"pg-table-3p.jpg":[1400,940],"pg-captains-3p.jpg":[1400,940],"pca-areas-3p.jpg":[1400,1261],"drive-trail-3p.jpg":[1400,1261],"drive-center-3p.jpg":[1400,1261],"drive-endline-3p.jpg":[1400,1261],"backcourt-endline-throwin.jpg":[1400,946],"backcourt-press-2p.jpg":[1400,1261],"crew-2.jpg":[478,711],"crew-3.jpg":[577,708],"drive-lead-2p.jpg":[1400,1261],"drive-trail-2p.jpg":[1400,1261],"foul-admin.jpg":[1600,813],"ft-initial-2p.jpg":[1400,1261],"ft-lead-2p.jpg":[1400,1261],"ft-trail-2p.jpg":[1400,1261],"held-ball-admin.jpg":[1600,813],"jb-backcourt.jpg":[1400,946],"jb-left.jpg":[1400,1077],"jb-photo.jpg":[1400,1120],"jb-positions.jpg":[1400,1077],"jb-right.jpg":[1400,1077],"lead-endline-throwin.jpg":[1323,1189],"lead-offball-2p.jpg":[1400,1261],"lead-sideline-throwin.jpg":[1323,1189],"lines-2p.jpg":[2356,2122],"oob-spots.jpg":[1326,986],"pca-2p.jpg":[1400,1261],"pca-areas-2p.jpg":[1400,1261],"pg-captains-diagram.jpg":[1400,1077],"pg-captains-photo.jpg":[1312,1199],"pg-table-diagram.jpg":[1400,1077],"pg-table-photo.jpg":[1254,1254],"pg-warmup-diagram.jpg":[1400,1077],"pg-warmup-photo.jpg":[1254,1254],"pregame-conference.jpg":[1400,1120],"report-call.jpg":[1312,1199],"report-table.jpg":[1400,933],"shot-lead-2p.jpg":[1400,1261],"shot-trail-2p.jpg":[1400,1261],"tech-throwin.jpg":[1400,946],"three-point-2p.jpg":[1024,922],"throwin-spots.jpg":[2448,1834],"throwin-zones.jpg":[2448,1834],"trail-offball-2p.jpg":[1400,1261],"trail-sideline-throwin.jpg":[1323,1189],"violation-admin.jpg":[1600,813]};
 function sizeImages(){
   var first = true, firstShots = app.querySelector("#stage-1 > .shots");
   app.querySelectorAll("img").forEach(function(img){
