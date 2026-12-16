@@ -188,12 +188,15 @@ a.topic:hover .t{color:var(--accent);text-decoration:underline}
 
 /* official keys and chips (letter always shown, so color is never the only cue) */
 .legend{display:grid;gap:var(--s4)}
+.legend.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.legend.trio{grid-template-columns:1fr}}
 .key{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4)}
 .key b{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1}
 .key p{grid-column:1 / -1;color:var(--muted)}
 .chip{width:40px;height:40px;border-radius:var(--r-md);display:grid;place-items:center;font-family:var(--data);font-weight:700;font-size:1.25rem;line-height:1;color:#fff;flex:none}
 .chip.A{background:var(--accent)} .chip.N{background:var(--muted)}
 .chip.R{background:var(--trail)} .chip.U{background:var(--lead);color:#0E1B33}
+.chip.U1{background:var(--lead);color:#0E1B33;font-size:1.05rem} .chip.U2{background:var(--center);font-size:1.05rem}
 .chip.L{background:var(--lead);color:#0E1B33} .chip.T{background:var(--trail)} .chip.C{background:var(--center)}
 
 /* tables */
@@ -266,12 +269,14 @@ details p b{color:var(--ink)}
 .stage-num{font-family:var(--data);font-weight:700;font-size:2.4rem;line-height:1;color:var(--navy);background:var(--gold);width:64px;height:64px;display:grid;place-items:center;border-radius:var(--r-md)}
 .stage-head p{color:var(--on-navy-muted);margin-top:var(--s1)}
 .stage .court-box{box-shadow:none;background:var(--bg)}
+.court-box.planned .ph{aspect-ratio:16/10;display:grid;place-items:center;border:2px dashed var(--line);border-radius:var(--r-md);color:var(--muted);font-family:var(--data);font-size:.95rem;text-align:center;padding:var(--s4)}
 @media (max-width:640px){
   .stage{padding:0 var(--s4) var(--s4)}
   .stage > .stage-head{margin-inline:calc(-1 * var(--s4));padding:var(--s3) var(--s4);gap:var(--s3);align-items:start}
   .stage-num{width:48px;height:48px;font-size:1.8rem}
 }
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);align-items:start}
+.shots.solo{grid-template-columns:minmax(0,1fr);max-width:760px}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
 .shots > figure:only-child{grid-column:1 / -1;max-width:760px}
 .shots.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
@@ -497,16 +502,16 @@ var PCA = {
   },
   three:{
     principle:"3 officials split the half court into three areas so each one watches fewer players from a better angle. The Center adds a second look from the opposite side of the floor.",
-    caption:"Ball on the Trail's side with the Lead positioned ball side. Coverage areas shift when the Lead rotates.",
+    caption:"Ball on the strong side. The Lead and Trail work the strong side, the Center has the weak side. Coverage areas shift when the Lead rotates.",
     officials:[
-      ["L","Lead","On the endline, ball side of the lane. Watches the lane and the low post."],
-      ["C","Center","On the sideline opposite the Trail, near the free throw line extended. Watches their side from the endline to the top of the key."],
-      ["T","Trail","On the sideline, near the top of the key. Watches the perimeter on the Trail's side and the top of the key."]
+      ["L","Lead","On the endline, strong side of the lane. Watches the strong-side half of the paint, the low post, and the short corner."],
+      ["C","Center","On the weak-side sideline, near the free throw line extended. Watches the whole weak side, from the endline to the division line."],
+      ["T","Trail","On the strong-side sideline, near the top of the key. Watches the strong-side perimeter and corner, the top of the key, and back to the division line."]
     ],
     duties:[
-      ["L","Lane area and low post below the free throw line extended, plus the corner on the Lead's side.","Endline.","Post play, screens near the basket, block/charge in the lane."],
-      ["C","The Center's side of the court from the endline up to about the top of the key, including the weak-side post.","Near sideline and division line.","Off-ball action, weak-side post, shots from the Center's side, help on drives through the lane."],
-      ["T","The Trail's side above the free throw line extended, the top of the key, and back to the division line.","Near sideline and division line.","Ball handler on top, perimeter shots and three-point attempts on the Trail's side."]
+      ["L","The strong-side half of the paint, the strong-side low post, and the short corner inside the arc, from the endline to the free throw line.","Endline.","Post play, screens near the basket, block/charge on the strong side of the lane."],
+      ["C","The weak side: the weak-side half of the paint above the free throw line, the weak-side block, corner, and wing, back to the division line.","Weak-side sideline.","Off-ball action, weak-side post and rebounding, shots and drives from the weak side."],
+      ["T","The strong-side corner and wing outside the arc, the top of the key and the area in front of the free throw line, back to the division line.","Strong-side sideline and division line.","Ball handler on top, perimeter shots and three-point attempts from the strong side."]
     ],
     rules:[
       "Each official is responsible for every player in their area, with or without the ball.",
@@ -518,11 +523,12 @@ var PCA = {
       "Center watching the ball on the far wing instead of the weak-side post.",
       "Lead rotating too early or too often, leaving the post uncovered mid-rotation.",
       "Trail officiating the lane when the Lead and Center already have it.",
-      "Center drifting toward the endline and losing the angle on the top of the key."
+      "Center watching only the weak-side block and losing the weak-side wing."
     ],
     quiz:[
-      ["The ball is in the corner on the Center's side. Whose primary?","<b>Center.</b> The Center's area runs from the endline up their side of the court."],
-      ["A post-up on the low block on the Trail's side, with the Lead ball side. Whose primary?","<b>Lead.</b> The low post below the free throw line extended belongs to the Lead."],
+      ["The ball is in the corner on the Center's side. Whose primary?","<b>Center.</b> The Center has the whole weak side, from the endline to the division line."],
+      ["A post-up on the strong-side low block. Whose primary?","<b>Lead.</b> The strong-side half of the paint and the low post belong to the Lead."],
+      ["The ball is in the strong-side corner, outside the three-point arc. Whose primary?","<b>Trail.</b> The Lead\'s area stops at the arc, so the strong-side corner outside it belongs to the Trail."],
       ["The ball swings from the Trail's wing to the Center's wing. What happens to coverage?","<b>The Center picks up the ball.</b> The Trail shifts to watching the off-ball players in the Trail's area, and the Lead decides whether to rotate."]
     ]
   }
@@ -1558,11 +1564,640 @@ function setCrumbs(track, topicName){
   var h = '<a class="home" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg>Home</a><span class="sep" aria-hidden="true">/</span>';
   h += '<a class="badge" href="#'+track+'">'+t.name+'</a>';
   if(topicName) h += '<span class="sep" aria-hidden="true">/</span><span aria-current="page">'+topicName+'</span>';
-  var target = topicName ? "#"+t.other+"-"+currentTopic : "#"+t.other;
+  var target = (topicName && topicOrder(t.other).some(function(it){ return it[0]===currentTopic; })) ? "#"+t.other+"-"+currentTopic : "#"+t.other;
   h += '<a class="switch" href="'+target+'">Switch to '+TRACKS[t.other].name+'</a>';
   crumbs.innerHTML = h;
 }
 var currentTopic = null;
+
+/* ---------- 3-Person pages (text first; diagrams to come) ---------- */
+var THREE_PAGES = {
+  "jump":{title:"Jump Ball", group:"Starting play",
+    principle:"The opening tip sets the tone. With 3 officials, the toss, the non-jumpers, and the first trip down the floor are all covered, as long as everyone knows where they start and where they are going.",
+    note:"IAABO teaches the NFHS three-person jump ball mechanics. Confirm the Umpires' starting spots with your board and add any emphasis here.",
+    stages:[
+      {title:"Crew Positions", sub:"The Referee tosses. The 2 Umpires start on opposite sidelines, one on each half.",
+       planned:["Starting positions for the opening tip: the Referee on the circle and an Umpire on each sideline."],
+       roles:[
+        ["R","Referee",["Tosses the ball from the side of the circle opposite the table, facing the table.","Watches the jumpers and the toss.","Moves to the Center or Trail position after the tip."]],
+        ["U1","Umpire 1",["Starts on the table-side sideline, on one half of the court.","Watches the non-jumpers on that side of the circle.","Signals the timer to start the clock when the ball is legally tapped."]],
+        ["U2","Umpire 2",["Starts on the opposite sideline, on the other half of the court.","Watches the non-jumpers on that side of the circle.","Ready to move to the Lead if the ball goes toward that half."]]
+       ]},
+      {title:"Jump Ball Procedures", sub:"Make sure everyone is ready before the ball goes up.",
+       points:[
+        "Check that both teams and the table are ready, and that the possession arrow is not set yet.",
+        "Confirm each jumper is in the half of the circle nearest their own basket, and non-jumpers are off the circle until the tap.",
+        "Toss the ball straight up, higher than either jumper can reach, between the 2 jumpers.",
+        "Hold your position until the ball is tapped. A bad toss can be re-tossed; a violation before the tap is a violation.",
+        "The table sets the arrow toward the team that did not gain the first possession."
+       ]},
+      {title:"Moving to Positions After the Tip", sub:"Get to Lead, Center, and Trail as the ball goes.",
+       planned:["Where each official goes after the tip, shown for a tap in each direction."],
+       points:[
+        "The Umpire on the half the ball is going toward hustles to the endline and becomes the Lead.",
+        "The Referee and the other Umpire take the Center and Trail positions on their sides.",
+        "Don't race the ball. Watch the players around you as you move.",
+        "Agree in the pregame exactly who goes where for a tap in each direction."
+       ]}
+    ],
+    miss:["Tossing before the table and both teams are ready.","An Umpire watching the toss instead of the non-jumpers.","Both Umpires breaking for the same position after the tap.","Forgetting to check the possession arrow after the first possession."],
+    quiz:[
+      ["Who tosses the ball on the opening jump?","<b>The Referee.</b> The Referee tosses from the side of the circle opposite the table."],
+      ["What do the Umpires watch during the toss?","<b>The non-jumpers.</b> The Referee has the jumpers and the toss; each Umpire watches the players on their side of the circle."],
+      ["The ball is tapped toward U2's half. Who becomes the Lead?","<b>Umpire 2.</b> The Umpire on the half the ball is going toward becomes the Lead."]
+    ]},
+
+  "lines":{title:"Line Responsibilities", group:"Starting play",
+    principle:"Every boundary line belongs to one official. In a 3-person crew each official has less line to watch, so there is no reason to miss a ball or a foot that goes out.",
+    note:"IAABO teaches the NFHS three-person boundary coverage. Add any board emphasis here, such as how your crews help each other on the far sideline.",
+    stages:[
+      {title:"Who Has Each Line", sub:"Each official owns the line nearest them.",
+       planned:["Half court with each official's boundary lines color-coded: Lead, Center, and Trail."],
+       roles:[
+        ["L","Lead",["Has the endline.","Watches feet on the endline during post play and drives.","Rules on balls that go out of bounds across the endline."]],
+        ["C","Center",["Has the sideline on the Center's side.","Watches the far corner and the sideline up to the division line.","Helps on the endline corner on the Center's side when the Lead is ball side."]],
+        ["T","Trail",["Has the sideline on the Trail's side.","Has the division line and backcourt violations.","Helps on the endline corner on the Trail's side when the Lead is on the other side."]]
+       ]},
+      {title:"Lines After a Rotation", sub:"Lines go with the position, not the person.",
+       points:[
+        "When the Lead rotates, the new Lead still has the endline.",
+        "The new Center and the new Trail each take the sideline on their side.",
+        "Know which line is yours before you look away from it.",
+        "In transition, the new Trail picks up the division line as soon as the ball reaches the frontcourt."
+       ]},
+      {title:"Calling Out of Bounds", sub:"Call your line. Help only when it is clear.",
+       points:[
+        "The official responsible for the line makes the call and gives the direction.",
+        "If you didn't see it, look to your partners before signaling. A quick, quiet look beats a guess.",
+        "Signal the direction clearly and hold it long enough for the table and players to see.",
+        "Don't take a call on a partner's line unless they need help and you saw it clearly."
+       ]}
+    ],
+    miss:["The Trail calling the endline when the Lead had a clear look.","The Center losing the sideline while watching the ball in the lane.","Forgetting that lines change hands after a rotation.","Signaling before looking for help on a play you didn't see."],
+    quiz:[
+      ["Who has the endline?","<b>The Lead.</b> The endline belongs to whoever is in the Lead position."],
+      ["Who has the division line in the frontcourt?","<b>The Trail.</b> The Trail has the division line and backcourt violations."],
+      ["The Lead rotates. Who has the sideline on the old Trail's side now?","<b>The new Center.</b> The Trail becomes the Center after a rotation and keeps the sideline on that side."]
+    ]},
+
+  "throwins":{title:"Throw-Ins", group:"Starting play",
+    principle:"Every throw-in is a restart: one official handles the ball and the spot, and the other 2 have the players. A clean throw-in starts with everyone knowing who administers it.",
+    note:"IAABO teaches the NFHS throw-in rules and three-person administration. Add your board's emphasis on bounce-passing and boxing in here.",
+    stages:[
+      {title:"Who Administers", sub:"The official responsible for that line usually administers.",
+       planned:["Throw-in spots around the frontcourt, marked by which official administers each one."],
+       roles:[
+        ["L","Lead",["Administers throw-ins on the endline.","Administers throw-ins on the Lead's side near the endline when the manual assigns them.","Watches the thrower and the boundary line."]],
+        ["C","Center",["Administers frontcourt throw-ins on the Center's sideline.","Watches the thrower and the boundary line.","When not administering, watches players in the Center's area."]],
+        ["T","Trail",["Administers frontcourt throw-ins on the Trail's sideline and throw-ins in the backcourt.","Watches the thrower and the boundary line.","When not administering, watches players in the Trail's area."]]
+       ]},
+      {title:"Coverage During the Throw-In", sub:"The 2 non-administering officials watch the players.",
+       points:[
+        "Before handing the ball over, the administering official checks that partners are ready and in position.",
+        "Make eye contact with partners and the table before the ball is placed at the thrower's disposal.",
+        "Non-administering officials watch screens, pushing, and players in their areas, not the thrower.",
+        "The administering official starts the 5-second count and watches for the thrower stepping on or over the line.",
+        "Put the ball in play with a bounce pass or hand it to the thrower; don't toss it from a distance."
+       ]},
+      {title:"Backcourt and Endline Throw-Ins", sub:"After a made basket or a backcourt violation.",
+       planned:["Backcourt throw-in positions after a made basket and after a violation."],
+       points:[
+        "After a made basket, the thrower may run the endline. Watch for the 5-second count, not a fixed spot.",
+        "The new Trail watches the throw-in in the backcourt. The new Lead and Center move ahead to the frontcourt.",
+        "On a backcourt throw-in from a designated spot, the official on that side administers and the others spread out to cover any press.",
+        "Watch for the ball being touched before it crosses the line, and for defenders reaching across the plane."
+       ]}
+    ],
+    miss:["Handing the ball in before partners are in position.","2 officials watching the thrower and nobody watching the screens.","Administering a throw-in on a partner's line and leaving your own area open.","Losing the 5-second count after a made basket."],
+    quiz:[
+      ["Who administers a throw-in on the endline?","<b>The Lead.</b> The official with the endline administers throw-ins from it."],
+      ["During a sideline throw-in by the Center, what do the Lead and Trail watch?","<b>The players in their areas.</b> The Center has the thrower and the line; the others watch screens and contact."],
+      ["After a made basket, can the thrower run the endline?","<b>Yes.</b> After a made basket or a made last free throw, the thrower may move along the endline."]
+    ]},
+
+  "offball":{title:"Off-Ball Coverage", group:"Live-ball coverage",
+    principle:"Most fouls that wreck a game happen away from the ball. With 3 officials, the off-ball players can be watched on every possession, but only if each official stays in their own area.",
+    note:"IAABO teaches NFHS three-person off-ball coverage. Add any board emphasis here, such as how your crews talk about screens in the pregame.",
+    stages:[
+      {title:"Lead Off the Ball", sub:"The Lead owns the low post and the lane.",
+       planned:["The Lead's off-ball area: the strong-side half of the paint and the low post."],
+       points:[
+        "Watch post players fighting for position on the strong-side block, even when the ball is on the perimeter.",
+        "Look for holding, pushing, and displacing in the lane before the entry pass.",
+        "Watch screens set near the basket and the cutters coming off them.",
+        "Let the Center take the weak-side post and the weak-side half of the paint."
+       ]},
+      {title:"Center Off the Ball", sub:"The Center has the weak side.",
+       planned:["The Center's off-ball area: the weak-side post, wing, and cutters through the lane."],
+       points:[
+        "When the ball is on the Trail's side, watch the weak-side post and wing, not the ball.",
+        "Look for off-ball screens, players fighting through screens, and cutters coming across the lane.",
+        "Pick up rebounding position on your side as soon as a shot goes up.",
+        "Stay near the free throw line extended so you can see from the weak-side block out to the wing."
+       ]},
+      {title:"Trail Off the Ball", sub:"The Trail watches the perimeter on their side and the top.",
+       planned:["The Trail's off-ball area: the perimeter on the Trail's side and the top of the key."],
+       points:[
+        "When the ball is on the Center's side, watch the players on the Trail's side and the top of the key.",
+        "Look for screens at the top and players cutting from the perimeter.",
+        "Stay wide enough to see between players, not behind them.",
+        "Be ready to pick up a ball handler who drives from the Center's side toward the top."
+       ]}
+    ],
+    miss:["All 3 officials watching the ball.","The Lead watching the ball handler on the wing instead of the post.","The Center ball-watching on the far wing and missing the weak-side post.","The Trail drifting toward the lane and losing the top of the key."],
+    quiz:[
+      ["The ball is on the Trail's wing. What does the Center watch?","<b>The weak side.</b> The Center has the weak-side post, wing, and cutters."],
+      ["Who watches post players fighting for position before an entry pass?","<b>The Lead.</b> The low post and the lane belong to the Lead."],
+      ["A screen is set at the top of the key away from the ball. Whose is it?","<b>The Trail's.</b> The top of the key is in the Trail's area."]
+    ]},
+
+  "press":{title:"Press Coverage", group:"Live-ball coverage",
+    principle:"Pressure puts players in both halves of the court at once. With 3 officials, the crew can keep someone back with the ball and someone ahead with the receivers. The key is deciding who stays and who goes.",
+    note:"IAABO teaches NFHS three-person press coverage. Add your board's emphasis here, such as how your crews split the backcourt against a full-court press.",
+    stages:[
+      {title:"Full-Court Press", sub:"2 officials stay back; one goes ahead.",
+       planned:["Positions against a full-court press: Trail and Center in the backcourt, Lead in the frontcourt."],
+       roles:[
+        ["T","Trail",["Stays with the ball handler in the backcourt.","Watches traps and contact on the ball.","Keeps the 10-second count."]],
+        ["C","Center",["Stays back on the Center's side of the backcourt.","Watches players away from the ball and traps on that side.","Moves up with the play as the ball crosses the division line."]],
+        ["L","Lead",["Goes to the frontcourt ahead of the play.","Watches receivers and long passes.","Stays wide enough to see players coming toward the ball."]]
+       ]},
+      {title:"The 10-Second Count", sub:"One count, kept visibly.",
+       points:[
+        "The Trail counts with a visible arm motion as soon as the throw-in is touched in the backcourt.",
+        "Keep counting through deflections, as long as the team keeps control in the backcourt.",
+        "Agree in the pregame what happens to the count when the ball is on the Center's side of the backcourt.",
+        "End the count when the ball and both feet of the player with it are in the frontcourt."
+       ]},
+      {title:"Traps and Long Passes", sub:"Traps on the ball; long passes over the top.",
+       points:[
+        "The official nearest the trap watches the trap. Don't let 2 officials end up on the same trap.",
+        "Watch for reaching, holding, and hand-checking on the ball handler.",
+        "On a long pass, the Lead has the receiver and the play at the basket.",
+        "Once the ball is in the frontcourt, get back to normal Lead, Center, and Trail positions."
+       ]}
+    ],
+    miss:["All 3 officials staying in the backcourt and leaving the long pass uncovered.","Losing the 10-second count after a deflection.","2 officials watching the same trap.","The Lead running to the endline and never looking back at the ball."],
+    quiz:[
+      ["Who keeps the 10-second count?","<b>The Trail.</b> The Trail stays with the ball handler and counts visibly."],
+      ["Against a full-court press, who goes ahead into the frontcourt?","<b>The Lead.</b> The Lead covers receivers and long passes ahead of the play."],
+      ["A long pass goes over the press. Who has the receiver at the basket?","<b>The Lead.</b> The Lead is ahead of the play and has the action at the basket."]
+    ]},
+
+  "shooting":{title:"Shooting Plays", group:"Live-ball coverage",
+    principle:"On a shot, one official watches the shooter all the way through the landing, and the others watch the rebounding battle. With 3 officials, nobody should be watching the flight of the ball.",
+    note:"IAABO teaches NFHS three-person shooting coverage. Add your board's emphasis here, such as who signals a successful try on a shot from the top.",
+    stages:[
+      {title:"Shot From the Trail's Area", sub:"The Trail has the shooter.",
+       planned:["A shot from the Trail's side: Trail on the shooter, Lead and Center on rebounding."],
+       roles:[
+        ["T","Trail",["Watches the shooter through the release and the landing.","Rules on a 3-point attempt from the Trail's area.","Watches for fouls on the shooter after the release."]],
+        ["C","Center",["Watches rebounding on the Center's side.","Watches weak-side players boxing out.","Helps on a tipped ball near the basket on the Center's side."]],
+        ["L","Lead",["Watches rebounding in the lane.","Watches for over-the-back and holding in the post.","Rules on goaltending and basket interference with help."]]
+       ]},
+      {title:"Shot From the Center's Area", sub:"The Center has the shooter.",
+       planned:["A shot from the Center's side: Center on the shooter, Lead and Trail on rebounding."],
+       points:[
+        "The Center watches the shooter through the release and the landing, including 3-point attempts from that side.",
+        "The Lead has rebounding in the lane and the low post.",
+        "The Trail watches rebounding on the Trail's side and players crashing from the perimeter.",
+        "Nobody else should be watching the shooter."
+       ]},
+      {title:"Shot Near the Basket", sub:"The Lead has the shooter in the lane.",
+       points:[
+        "On a shot in the lane or low post, the Lead has the shooter and the defender.",
+        "The Center and Trail watch the players around the play and rebounding.",
+        "Watch for contact after the shot; a foul on the shooter can happen on the way down.",
+        "Goaltending and basket interference can be called by any official who sees it clearly."
+       ]}
+    ],
+    miss:["Watching the ball in the air instead of the shooter or the rebounders.","Leaving the shooter before they land.","2 officials signaling a 3-point attempt on the same shot.","Losing the weak-side rebounding battle because the Center watched the shot."],
+    quiz:[
+      ["A shot from the Center's wing. Who has the shooter?","<b>The Center.</b> The official whose area the shot comes from has the shooter."],
+      ["What does the Lead watch on a perimeter shot?","<b>Rebounding in the lane.</b> The Lead watches over-the-back and holding in the post."],
+      ["When does the shooting official stop watching the shooter?","<b>After the shooter lands.</b> Fouls on the shooter can happen after the release."]
+    ]},
+
+  "drives":{title:"Drives to Basket", group:"Live-ball coverage",
+    principle:"A drive that starts in your area is yours to the finish. With 3 officials, the drive and the help defense can both be covered, as long as each official knows when to take the play and when to stay with their own players.",
+    note:"IAABO teaches the NFHS block/charge rules and three-person drive coverage. Add any board emphasis here, such as how your crews handle a double whistle in the lane.",
+    stages:[
+      {title:"Drive From the Trail's Area", sub:"The Trail has the drive from the top or the Trail's side.",
+       figs:[["drive-trail-3p.jpg","A drive from the Trail's area. The Trail stays with the driver from start to finish, the Lead watches the help defenders and the post, and the Center watches the weak side.","Drive From the Trail's Area"]],
+       roles:[
+        ["T","Trail",["Takes the drive from the start to the finish.","Watches the ball handler and the primary defender.","Rules on block/charge if the defender is the primary defender."]],
+        ["L","Lead",["Watches the secondary defenders stepping in.","Rules on block/charge when a help defender steps in, as agreed in the pregame.","Watches the players in the lane and the low post."]],
+        ["C","Center",["Watches weak-side players and the help coming from that side.","Stays ready for a pass out to the weak side.","Doesn't leave the weak side to look at the drive."]]
+       ]},
+      {title:"Drive From the Center's Area", sub:"The Center has the drive from the Center's side.",
+       figs:[["drive-center-3p.jpg","A drive from the Center's area. The Center stays with the driver from start to finish, the Lead watches the help defenders, and the Trail watches the top and the Trail's side.","Drive From the Center's Area"]],
+       points:[
+        "The Center takes the drive and the primary defender from the start to the finish.",
+        "The Lead watches the help defenders and the players in the lane.",
+        "The Trail watches the players on the Trail's side and the top of the key.",
+        "If the drive goes all the way across the lane, stay with it. Don't hand it off in the middle of the play."
+       ]},
+      {title:"Drive From the Endline", sub:"The Lead has drives that start on the Lead's side.",
+       figs:[["drive-endline-3p.jpg","A drive along the endline on the Lead's side. The Lead has the driver, the Center watches the help defenders, and the Trail watches the perimeter and the top.","Drive From the Endline"]],
+       points:[
+        "A drive along the endline on the Lead's side belongs to the Lead.",
+        "The Center and Trail watch help defenders and the players away from the ball.",
+        "Use eye contact on a double whistle; the official who had the play from the start makes the call.",
+        "Agree in the pregame how your crew handles a block/charge when 2 officials have a look."
+       ]}
+    ],
+    miss:["Handing off a drive halfway to the basket.","2 officials calling different fouls on the same block/charge.","The Center leaving the weak side to watch the drive.","The Lead watching the ball handler instead of the help defenders."],
+    quiz:[
+      ["A drive starts at the top of the key on the Trail's side. Whose is it?","<b>The Trail's.</b> A drive that starts in your area is yours to the finish."],
+      ["Who watches the help defenders on a drive from the perimeter?","<b>The Lead.</b> The Lead watches secondary defenders stepping into the lane."],
+      ["Two officials whistle the same block/charge. Who makes the call?","<b>The official who had the play from the start,</b> using eye contact. Settle it in the pregame."]
+    ]},
+
+  "three-point":{title:"3-Point Line", group:"Live-ball coverage",
+    principle:"Three points can decide a close game. The official whose area the shot comes from rules on the attempt, signals it clearly, and stays with the shooter until they land.",
+    note:"IAABO teaches the NFHS 3-point signals and three-person coverage. Add any board emphasis here, such as whether your crews mirror successful 3-point signals.",
+    stages:[
+      {title:"Who Rules on the Attempt", sub:"The Trail on the strong side, the Center on the weak side.",
+       planned:["The 3-point arc split by official: the Trail has the strong side, corner, and top; the Center has the weak side."],
+       roles:[
+        ["T","Trail",["Rules on attempts from the strong side, including the corner, and the top of the key.","Watches the shooter's feet before the release.","Stays with the shooter through the landing."]],
+        ["C","Center",["Rules on attempts from the Center's side, including the corner.","Watches the shooter's feet before the release.","Stays with the shooter through the landing."]],
+        ["L","Lead",["Has no 3-point area; the Lead's area stops at the arc.","Watches rebounding in the lane and the low post.","Helps only when the shooting official clearly needs it."]]
+       ]},
+      {title:"Signals", sub:"Signal the attempt and the success.",
+       points:[
+        "On the release, raise one arm with 3 fingers extended to show a 3-point attempt.",
+        "If the try is successful, raise both arms to show 3 points.",
+        "Hold the signal long enough for the table to see it.",
+        "Agree in the pregame whether partners mirror a successful 3-point signal."
+       ]},
+      {title:"Feet on the Line", sub:"Watch the feet before you watch the shot.",
+       points:[
+        "Glance at the feet as the shooter gathers. A foot on the line is a 2-point try.",
+        "A player who jumps from behind the line and lands inside it still has a 3-point attempt.",
+        "If you didn't see the feet, look to your partners after the shot.",
+        "Correct a wrong signal right away; the table needs the right score."
+       ]}
+    ],
+    miss:["2 officials giving the 3-point attempt signal on the same shot.","Watching the ball in the air and missing a foul on the shooter.","Dropping the signal before the table sees it.","Guessing on the feet instead of looking for help."],
+    quiz:[
+      ["A shot from the corner on the Center's side. Who signals the attempt?","<b>The Center.</b> The official whose area the shot comes from rules on the attempt."],
+      ["What signal shows a 3-point attempt?","<b>One arm raised with 3 fingers extended.</b> Both arms go up if the try is successful."],
+      ["A shooter jumps from behind the line and lands inside it. How many points?","<b>3, if it goes in.</b> Where the shooter left the floor decides the try."]
+    ]},
+
+  "free-throws":{title:"Free Throws", group:"Stoppages",
+    principle:"Free throws are a dead-ball restart with players lined up close together. Each official takes a spot that covers a different part of the lane, and nobody watches the ball go through the hoop.",
+    note:"IAABO teaches the NFHS free throw mechanics for a three-person crew. Confirm the positions and lane-line responsibilities with your board and add any emphasis here.",
+    stages:[
+      {title:"Positions", sub:"Lead on the endline; Center and Trail at the free throw line extended.",
+       planned:["Free throw positions for all 3 officials before the shooter has the ball."],
+       roles:[
+        ["L","Lead",["Administers the free throw from the endline.","Bounces the ball to the shooter after checking the lane.","Watches the players on the lane line opposite the Lead."]],
+        ["C","Center",["Stands at the free throw line extended on the Center's sideline.","Watches the players on the lane line on the Center's side.","Watches for lane violations on the near side."]],
+        ["T","Trail",["Stands at the free throw line extended on the other side.","Watches the shooter and the free throw line.","Keeps the 10-second count."]]
+       ]},
+      {title:"During the Attempt", sub:"Watch the players, not the ball.",
+       planned:["What each official watches during the free throw attempt."],
+       points:[
+        "Before handing over the ball, check that the lane is filled correctly and the table is ready.",
+        "Tell the players how many free throws are coming, with the signal and your voice.",
+        "Players on the lane lines may enter the lane when the ball leaves the shooter's hand. The shooter may not cross the line until the ball touches the ring or the backboard.",
+        "Use the delayed violation signal for a defensive lane violation and let the try finish."
+       ]},
+      {title:"After the Last Free Throw", sub:"Get ready for live action.",
+       points:[
+        "After a successful last free throw, the ball is put in play with a throw-in from the endline.",
+        "On a miss, the ball is live; watch rebounding in your area.",
+        "Move to your Lead, Center, and Trail positions as the play goes.",
+        "If a technical foul or other administration follows, wait until the table is ready."
+       ]}
+    ],
+    miss:["Watching the ball go through the hoop instead of the players.","Handing the ball to the shooter before the lane is set.","2 officials watching the same lane line.","Forgetting the 10-second count."],
+    quiz:[
+      ["Who administers free throws?","<b>The Lead.</b> The Lead bounces the ball to the shooter from the endline."],
+      ["When may players on the lane lines enter the lane?","<b>When the ball leaves the shooter's hand.</b> The shooter may not cross the line until the ball touches the ring or backboard."],
+      ["Who watches the shooter?","<b>The Trail.</b> The Trail has the shooter, the free throw line, and the 10-second count."]
+    ]},
+
+  "reporting":{title:"Foul Reporting", group:"Stoppages",
+    principle:"When a foul is called, the game stops for the crew to get the facts right. The calling official reports while the other 2 watch every player on the floor.",
+    note:"IAABO teaches the NFHS reporting procedure and signals. Add your board's emphasis on where the reporting area is and how far from the table to stop.",
+    stages:[
+      {title:"Signal and Hold", sub:"Stop the clock and freeze the play.",
+       points:[
+        "Blow the whistle and raise a closed fist to stop the clock.",
+        "Hold the spot. Take a moment to see the whole play, including what happens after the whistle.",
+        "Identify the player who fouled, with the color and number, before moving.",
+        "Make eye contact with your partners before going to report."
+       ]},
+      {title:"Reporting at the Table", sub:"Go to the reporting area, stop, and report.",
+       planned:["The reporting area in front of the table, with where the calling official stops."],
+       points:[
+        "Go to the reporting area, stop, and face the table. Don't report on the run.",
+        "Signal the player's number with both hands, then the type of foul.",
+        "Then show what comes next: the number of free throws or the direction of the throw-in.",
+        "Make sure the scorer has it before leaving."
+       ]},
+      {title:"Covering While a Partner Reports", sub:"The 2 non-calling officials have every player.",
+       points:[
+        "Watch all 10 players while the calling official reports. Nobody else looks at the table.",
+        "Stay between the players and the benches when tempers are up.",
+        "One non-calling official takes the ball to the spot of the next restart.",
+        "Watch substitutes at the table and confirm the next restart as a crew."
+       ]}
+    ],
+    miss:["Reporting on the run from across the court.","Leaving the players unwatched while all 3 officials look at the table.","Signaling the number with one hand when it should be 2.","Leaving before the scorer has the foul."],
+    quiz:[
+      ["What is the first signal on a foul?","<b>A raised closed fist</b> to stop the clock."],
+      ["What do the non-calling officials do while their partner reports?","<b>Watch all 10 players</b> and get ready for the next restart."],
+      ["What does the calling official signal after the number and the foul?","<b>What comes next:</b> the number of free throws or the direction of the throw-in."]
+    ]},
+
+  "switching":{title:"Switching", group:"Stoppages",
+    principle:"After a foul, a 3-person crew changes positions so the calling official ends up away from the penalized team's bench and everyone knows where to go. Unlike a 2-person crew, the officials don't simply trade places.",
+    note:"IAABO teaches the NFHS three-person position changes after a foul. Add your board's switch chart here, and the exceptions your crews use.",
+    stages:[
+      {title:"The Basic Idea", sub:"The crew always ends up with a Lead, a Center, and a Trail.",
+       planned:["Switch chart: where each official goes after a foul called by the Lead, the Center, and the Trail."],
+       points:[
+        "The calling official reports and then goes to the position the manual assigns.",
+        "The other 2 officials fill in so the crew has a Lead, a Center, and a Trail for the restart.",
+        "The official not involved in the call often stays where they are.",
+        "Agree in the pregame on your switch chart, so nobody has to think about it during the game."
+       ]},
+      {title:"Fouls Followed by Free Throws", sub:"The crew goes to free throw positions.",
+       points:[
+        "After reporting, the calling official goes to the free throw position the switch chart gives them.",
+        "The others move to the remaining free throw positions.",
+        "Check that you have a Lead on the endline and officials at the free throw line extended on both sides.",
+        "Confirm with eye contact before the Lead hands the ball to the shooter."
+       ]},
+      {title:"Fouls Followed by a Throw-In", sub:"The crew goes to throw-in positions.",
+       points:[
+        "After reporting, the calling official goes to the position the switch chart gives them.",
+        "The official responsible for the throw-in spot administers it.",
+        "The other officials take Lead, Center, or Trail positions to cover the restart.",
+        "Use a quick word or signal to confirm who has the ball before the throw-in."
+       ]}
+    ],
+    miss:["Using 2-person switching habits on a 3-person crew.","2 officials ending up in the same position.","The calling official going straight back to the bench they just penalized.","Starting the restart before everyone is in place."],
+    quiz:[
+      ["Do 3-person crews switch the same way as 2-person crews?","<b>No.</b> The officials don't simply trade places; they follow the switch chart so the crew ends up with a Lead, Center, and Trail."],
+      ["Who usually stays put after a foul?","<b>The official not involved in the call,</b> in most cases. Follow your switch chart."],
+      ["What should the crew confirm before the restart?","<b>That every position is filled</b> and who has the ball."]
+    ]},
+
+  "rotation":{title:"Rotation", group:"Stoppages",
+    principle:"Rotation keeps the Lead on the ball side of the lane, where most of the action is. The Lead decides when to rotate, and the Center and Trail adjust to the Lead.",
+    note:"IAABO teaches the NFHS three-person rotation. Add any board emphasis here, such as how long the ball should stay on the Center's side before the Lead rotates.",
+    stages:[
+      {title:"When to Rotate", sub:"The ball goes to the Center's side and stays there.",
+       planned:["Before the rotation: the ball on the Center's side with the Lead on the far side of the lane."],
+       points:[
+        "Rotate when the ball moves to the Center's side below the free throw line extended, and the play stays there.",
+        "Rotate when post players move to the Center's side.",
+        "Don't rotate on a quick swing pass that will come right back.",
+        "The Lead starts the rotation. The Center and Trail never start it."
+       ]},
+      {title:"How to Rotate", sub:"Lead moves across; Center and Trail change places.",
+       planned:["After the rotation: the new Lead on the ball side, the new Trail above, and the new Center on the far side."],
+       roles:[
+        ["L","Lead",["Moves across the endline toward the ball side at a steady pace.","Keeps watching the post players during the move.","Becomes the Lead on the ball side."]],
+        ["C","Center",["Keeps watching the ball on their side until the Lead arrives.","Moves up to become the new Trail.","Picks up the perimeter on the new Trail's side."]],
+        ["T","Trail",["Sees the Lead rotate and moves down to the free throw line extended.","Becomes the new Center on the other side.","Picks up the weak side."]]
+       ]},
+      {title:"When Not to Rotate", sub:"Know when to wait or stop.",
+       points:[
+        "Don't rotate during a shot, a drive into the lane, or a fast break.",
+        "Don't rotate if you are in the middle of watching a post matchup that's about to happen.",
+        "If the ball swings back before the rotation is done, the Lead can return to the original side.",
+        "Agree in the pregame on how your crew handles an incomplete rotation."
+       ]}
+    ],
+    miss:["The Lead rotating too early or too often.","The Center leaving the ball before the Lead gets there.","The Trail not seeing the rotation and leaving the weak side open.","Rotating in the middle of a shot or a drive."],
+    quiz:[
+      ["Who starts the rotation?","<b>The Lead.</b> The Center and Trail adjust to the Lead."],
+      ["After the Lead rotates, what does the Center become?","<b>The new Trail.</b> The old Trail moves down to become the new Center."],
+      ["The ball swings back before the rotation is finished. What can the Lead do?","<b>Return to the original side.</b> Agree in the pregame how your crew handles it."]
+    ]},
+
+  "timeouts":{title:"Timeouts", group:"Stoppages",
+    principle:"A timeout is a break for the teams, not for the crew. Use it to check the facts, confirm the restart, and watch both huddles.",
+    note:"IAABO follows the NFHS timeout rules and mechanics. Add your board's timeout positions and warning horn timing here.",
+    stages:[
+      {title:"Granting a Timeout", sub:"Only grant it when the team is allowed one.",
+       points:[
+        "Grant a timeout only to a player in control or a head coach when the ball is dead or in control of that team.",
+        "Stop the clock and point to the team that requested it.",
+        "Report to the table: the team, and whether it is a 60-second or 30-second timeout.",
+        "Make sure the table tells you when a team uses its last timeout."
+       ]},
+      {title:"Positions During the Timeout", sub:"Watch both huddles and the table.",
+       planned:["Where each official stands during a timeout."],
+       points:[
+        "One official holds the ball at the spot of the restart.",
+        "The other 2 take spots where they can see both huddles and the table.",
+        "Use the time to confirm the score, team fouls, and the possession arrow with the table.",
+        "Talk briefly as a crew about anything you need to fix."
+       ]},
+      {title:"Resuming Play", sub:"Be ready before the horn.",
+       points:[
+        "When the warning horn sounds, notify both teams to get ready.",
+        "Go to your positions for the restart.",
+        "Put the ball in play promptly once both teams are back.",
+        "Check that the right number of players are on the floor."
+       ]}
+    ],
+    miss:["Granting a timeout to the wrong person or at the wrong time.","All 3 officials talking at center court and ignoring both huddles.","Forgetting to confirm the restart spot.","Starting play with 6 players on the floor."],
+    quiz:[
+      ["Who may request a timeout?","<b>A player in control or a head coach,</b> when the ball is dead or in control of that team."],
+      ["What does the crew confirm during a timeout?","<b>The score, team fouls, and the possession arrow</b> with the table, plus the restart spot."],
+      ["What happens at the warning horn?","<b>Notify both teams</b> and get to your positions for the restart."]
+    ]},
+
+  "last-shot":{title:"Last-Second Shot", group:"End of game",
+    principle:"The last shot of a period can decide the game. The crew needs a plan for who rules on the release, how the clock is checked, and how the crew leaves the floor.",
+    note:"IAABO follows the NFHS rules and mechanics for last-second shots. Add your board's emphasis here, such as who rules on the release in a three-person crew.",
+    stages:[
+      {title:"Before the Final Possession", sub:"Plan before the shot.",
+       points:[
+        "In the pregame, agree on who has the last shot from each area of the floor.",
+        "Check the clock and confirm that the horn works.",
+        "Know how many timeouts each team has left.",
+        "During the final possession, all 3 officials know where the clock is."
+       ]},
+      {title:"Who Has the Shot", sub:"The official whose area the shot comes from.",
+       planned:["Last-second shot coverage: which official rules on the release from each area."],
+       roles:[
+        ["T","Trail",["Has the shot from the Trail's area and the top of the key.","Watches the release and the clock.","Rules on whether the ball was released before the horn."]],
+        ["C","Center",["Has the shot from the Center's side.","Watches the release and the clock.","Rules on whether the ball was released before the horn."]],
+        ["L","Lead",["Watches for fouls at the basket.","Rules on shots in the lane.","Helps on the release only when asked."]]
+       ]},
+      {title:"After the Horn", sub:"Meet as a crew before leaving.",
+       points:[
+        "Get together as a crew and confirm the result.",
+        "If there is any question, the Referee makes the final ruling.",
+        "Check the score with the table.",
+        "Leave the floor together."
+       ]}
+    ],
+    miss:["Nobody knowing who has the last shot.","2 officials giving different rulings.","Leaving the floor separately.","Not checking the clock and the horn before the final possession."],
+    quiz:[
+      ["Who rules on a last-second shot from the Center's side?","<b>The Center.</b> The official whose area the shot comes from rules on the release."],
+      ["Who makes the final ruling if the crew disagrees?","<b>The Referee.</b>"],
+      ["What does the crew do after the horn?","<b>Meet, confirm the result, check the score, and leave together.</b>"]
+    ]},
+
+  "overtime":{title:"Overtime", group:"End of game",
+    principle:"Overtime starts with the score tied and everyone in the gym on edge. Use the intermission to reset the crew, confirm every number with the table, and start the period exactly the way the rules say.",
+    note:"IAABO follows the NFHS overtime rules. Add your state's overtime length and intermission time here, and check the current rulebook for team foul and timeout carryover.",
+    stages:[
+      {title:"Before Overtime", sub:"Use the intermission to get the crew and the table on the same page.",
+       points:[
+        "Stay on the floor and meet as a crew of 3. Talk through anything from the fourth quarter that could carry into overtime.",
+        "Go to the table and confirm the score, team fouls, player fouls near the limit, timeouts remaining, and the possession arrow.",
+        "Confirm the length of the overtime period with the timer and how long the intermission is.",
+        "Watch both benches during the intermission. Emotions run high when a game is tied."
+       ]},
+      {title:"Starting Overtime", sub:"Each overtime period starts with a jump ball at the center circle.",
+       planned:["Overtime jump ball positions, with the jumpers in the opposite halves of the circle from the opening tip."],
+       roles:[
+        ["R","Referee",["Tosses the ball, using the same mechanics as the opening jump.","Checks that both jumpers are in the half of the circle nearest the basket their team now attacks.","Checks that both teams and the table are ready before tossing."]],
+        ["U1","Umpire 1",["Takes the same starting spot as on the opening jump.","Watches the non-jumpers on that side of the circle.","Signals the timer to start the clock when the ball is legally tapped."]],
+        ["U2","Umpire 2",["Takes the same starting spot as on the opening jump.","Watches the non-jumpers on that side of the circle.","Ready to move to the Lead if the ball goes toward that half."]]
+       ],
+       points:[
+        "Teams keep shooting at the same baskets they used in the second half.",
+        "Because the teams have switched ends since the opening tip, the jumpers line up in the opposite halves of the circle from the start of the game.",
+        "Only the start of the game and each overtime period begin with a jump ball. All other periods use the alternating possession arrow."
+       ]},
+      {title:"During Overtime", sub:"Same mechanics, more pressure.",
+       points:[
+        "Use the same Lead, Center, and Trail mechanics as in regulation.",
+        "Team fouls carry over from the fourth quarter.",
+        "Check the timeouts each team has left; add any the rules give for overtime.",
+        "Use your last-second shot plan at the end of overtime."
+       ]}
+    ],
+    miss:["Starting overtime with the possession arrow instead of a jump ball.","Lining the jumpers up the same way as the opening tip.","Skipping the table check during the intermission.","Forgetting that team fouls carry over."],
+    quiz:[
+      ["How does overtime start?","<b>With a jump ball at the center circle.</b> Only the start of the game and each overtime begin with a jump ball."],
+      ["Where do the jumpers line up for the overtime jump?","<b>In the opposite halves of the circle from the opening tip,</b> because the teams switched ends at halftime."],
+      ["Do team fouls reset for overtime?","<b>No.</b> Team fouls carry over from the fourth quarter."]
+    ]}
+};
+
+BEFORE.three = {
+    principle:"The game starts in the locker room. A third official means smaller areas and a second look at every play, but it also means more ways for 2 officials to watch the same thing. Settle who has what, and how rotation will work, before the ball goes up.",
+    officials:[
+      ["R","Referee","The crew chief. Leads the pregame conference, makes the final call on equipment and game administration, and is the main point of contact for game management."],
+      ["U1","Umpire 1","A full partner in the pregame. Confirms every agreement, raises anything that was skipped, and handles the duties the Referee assigns."],
+      ["U2","Umpire 2","Equal voice in the conference. Makes sure the crew has a plan for rotation and Center coverage, and handles the duties the Referee assigns."]
+    ],
+    duties:[
+      ["R","Leads the conference and sets the crew's priorities for this game.","Inspects and approves the game ball, baskets, and court. Meets the timer, scorer, and shot clock operator.","Final say on anything the crew has not agreed on, and the crew's contact with game management."],
+      ["U1","Confirms each coverage and rotation agreement out loud.","Helps check equipment and the table as the Referee assigns.","Knows the plan well enough to work any position: Lead, Center, or Trail."],
+      ["U2","Asks about anything that is unclear, especially Center and rotation situations.","Helps check equipment and the table as the Referee assigns.","Knows the plan well enough to work any position: Lead, Center, or Trail."]
+    ],
+    timeline:[
+      ["Before arrival","Prepare","Know the site, start time, game level, and both partners. Check your uniform and equipment the night before."],
+      ["On arrival","Check in together","Arrive with time to spare. Meet game management, find the locker room, and confirm the game details. Avoid casual conversation with coaches and fans."],
+      ["Locker room","Dress and settle","Get dressed and set phones aside so the crew can focus. Do a full uniform check: shirt, black slacks, black shoes and belt, whistle, and lanyard."],
+      ["Locker room","Pregame conference","The Referee leads, but all 3 officials talk. Work through the agenda below and finish with a clear focus for tonight."],
+      ["Leaving","Take the floor together","Walk out as a crew of 3. Be on the court in time for the on-court pregame duties."]
+    ],
+    agenda:[
+      ["Coverage",["Primary coverage areas for Lead, Center, and Trail","Officiating off the ball, not watching it","Who has drives from the top and from the Center's side"]],
+      ["Rotation",["When the Lead rotates, and when not to","How the Center and Trail adjust after a rotation","Rotating on a shot or a fast break"]],
+      ["Whistles",["Calling outside your area, and when to stay out","Double-whistle procedure and eye contact","Block/charge plays and post play across the lane"]],
+      ["Administration",["Throw-ins and line responsibilities for 3","Free throw positions","Foul reporting and where each official goes after"]],
+      ["Pressure and transition",["Press coverage and the 10-second count","Who stays back on a long pass","Getting ahead of the fast break"]],
+      ["End of game",["Last-second shot responsibilities","Clock and shot clock checks","Overtime procedures"]],
+      ["Game management",["Bench conduct and warnings","Injury and blood procedures","Communication with the table"]]
+    ],
+    miss:[
+      "Running a 2-person pregame with a third official added. Rotation and Center coverage need their own time.",
+      "The Referee doing all the talking. If an Umpire never speaks, you don't know they agree.",
+      "Skipping end-of-game and overtime because there is no time left. Those are the plays you most need a plan for.",
+      "Assuming everyone works the same positions every night. Each official should be ready to work Lead, Center, or Trail.",
+      "Arriving separately and walking onto the floor separately."
+    ],
+    quiz:[
+      ["Who leads the pregame conference in a 3-person crew?","<b>The Referee.</b> The Referee is the crew chief and runs the conference, but both Umpires should talk through every agreement."],
+      ["Which pregame topic is new for a 3-person crew and should never be skipped?","<b>Rotation.</b> When the Lead rotates and how the Center and Trail adjust is the mechanic 2-person crews never use, so it needs its own time."],
+      ["Who approves the game ball?","<b>The Referee.</b> Equipment approval is one of the Referee's duties before the game, with the Umpires helping as assigned."]
+    ]
+};
+ONCOURT.three = {
+    principle:"Once the crew walks onto the floor, the game is under your jurisdiction. With 3 officials, every team can be watched for the whole warm-up, even while the Referee is at the table. Use the time to observe, set up the table, and meet the coaches and captains as one crew.",
+    stages:[
+      {title:"Arrival, Warm-Up & Observation", sub:"All 3 officials on the sideline opposite the table. Each Umpire watches one team; the Referee is between them.",
+       planned:["Warm-up positions: all 3 officials on the sideline opposite the table, each Umpire watching one team."],
+       roles:[
+        ["R","Referee",["Takes the spot at the division line on the sideline opposite the table.","Watches both halves and the overall warm-up.","Checks the game ball and confirms it is approved before warm-ups end."]],
+        ["U1","Umpire 1",["Takes a spot on the same sideline, about even with the top of the key on one half.","Watches the team warming up on that half.","Notes anything to share with the Referee before the table check."]],
+        ["U2","Umpire 2",["Takes the matching spot on the other half, same sideline.","Watches the team warming up on that half.","Notes anything to share with the Referee before the table check."]]
+       ],
+       points:[
+        "Walk onto the floor together and go straight to your positions.",
+        "Stand still and watch. Avoid chatting with each other, coaches, or fans during warm-ups.",
+        "Look for illegal uniforms, jewelry, headwear, and equipment. Handle problems quietly through the head coach before the game starts.",
+        "Watch for warm-up conduct the rules penalize once officials have jurisdiction, such as dunking.",
+        "Learn the teams: shooters, left-handers, post players, and how each team likes to run. It will help your positioning later."
+       ]},
+      {title:"Scorer & Timer Instructions", sub:"The Referee goes to the table. Both Umpires stay on the floor, each still watching one team.",
+       planned:["The Referee at the table while both Umpires keep watching their teams."],
+       roles:[
+        ["R","Referee",["Meets the scorer, timer, and shot clock operator if one is used.","Checks the scorebook for rosters, numbers, and starters.","Gives the table its instructions and confirms the horn, game clock, and possession arrow."]],
+        ["U1","Umpire 1",["Stays in position on the sideline opposite the table.","Keeps watching the team on that half.","Stays ready to step in if something happens during warm-ups."]],
+        ["U2","Umpire 2",["Stays in position on the sideline opposite the table.","Keeps watching the team on that half.","Stays ready to step in if something happens during warm-ups."]]
+       ],
+       points:[
+        "Scorer: record fouls and timeouts, tell an official right away when a player reaches the foul limit or a team reaches the bonus, and manage the possession arrow.",
+        "Timer: start and stop the clock on the officials' signals, sound the horn only when the ball is dead, and signal the end of each period and timeout.",
+        "Shot clock operator, if used: when to reset and when to turn the clock off.",
+        "Confirm how the table will get an official's attention without stopping live play.",
+        "Keep it short and friendly. A table that feels respected will help you all night."
+       ]},
+      {title:"Head Coaches & Captains' Meeting", sub:"A short meeting at the division line in front of the table, with all 3 officials.",
+       planned:["The captains' meeting in front of the table, with all 3 officials."],
+       roles:[
+        ["R","Referee",["Leads the meeting and introduces the crew.","Asks each head coach to confirm their players are legally uniformed and equipped.","Reminds everyone about sportsmanship."]],
+        ["U1","Umpire 1",["Stands with the group on the table side.","Watches the group and listens.","Backs up the Referee's message without adding a second speech."]],
+        ["U2","Umpire 2",["Stands with the group on the court side.","Keeps an eye on both benches and the floor.","Backs up the Referee's message without adding a second speech."]]
+       ],
+       points:[
+        "Keep the meeting brief. Coaches and players want to get back to warming up.",
+        "Bring the head coaches and captains together at the same time so both teams hear the same thing.",
+        "Cover anything unusual about the court or game administration once, here, instead of during the game.",
+        "Avoid rules clinics or long talks about points of emphasis.",
+        "When the meeting ends, the crew goes straight to its jump ball positions or its spots for the anthem."
+       ]}
+    ],
+    miss:[
+      "All 3 officials walking to the table together and leaving the warm-ups unwatched.",
+      "Bunching up at the division line and talking instead of watching your team.",
+      "Missing illegal equipment in warm-ups and then dealing with it during the game.",
+      "Giving the table a long lecture. Cover what matters and move on.",
+      "Turning the captains' meeting into a rules clinic, or 3 officials each giving a speech."
+    ],
+    quiz:[
+      ["During warm-ups, where are the 3 officials?","<b>On the sideline opposite the table.</b> The Referee is at the division line and each Umpire watches the team warming up on one half."],
+      ["The Referee goes to the table. What do the Umpires do?","<b>Stay where they are.</b> Each Umpire keeps watching one team, so both teams are still covered while the Referee works with the table."],
+      ["At the captains' meeting, who does the talking?","<b>The Referee.</b> The Referee introduces the crew, confirms legal uniforms and equipment, and reminds everyone about sportsmanship. The Umpires back up the message without adding their own."]
+    ]
+};
+
+READY.before.push("three"); READY.pregame.push("three");
+Object.keys(THREE_PAGES).forEach(function(k){ (READY[k] = READY[k] || []).push("three"); });
+function topicOrder(track){ var o=[]; GROUPS.forEach(function(g){ g.items.forEach(function(it){ if(!it[2] || it[2]===track) o.push(it); }); }); return o; }
+function viewThreeTopic(topic){
+  var c = THREE_PAGES[topic], o = topicOrder("three"), i = -1;
+  o.forEach(function(it,j){ if(it[0]===topic) i = j; });
+  return viewStaged("three", c, {id:topic, title:c.title, group:c.group, note:c.note,
+    prev:[o[i-1][0], o[i-1][1]], next:(o[i+1] ? [o[i+1][0], o[i+1][1]] : null)});
+}
 
 function viewTrack(track, missing){
   currentTopic = null; setCrumbs(track);
@@ -1592,7 +2227,7 @@ function viewPCA(track){
     '<p class="principle">'+c.principle+'</p></section>';
   h += '<p class="draft">Draft content for review. Check each point against the current NFHS Basketball Officials Manual and your IAABO board\'s refresher before publishing.</p>';
   if(track==="two") h += '<section class="section"><figure class="court-box pca-areas" style="margin:0"><h2 class="fig-title">2-Person Coverage Areas</h2><img src="img/pca-areas-2p.jpg" alt="Half court split into the two primary coverage areas: the Lead\'s area (orange) and the Trail\'s area (blue)."><figcaption>The Lead\'s area (orange) covers the lane and the Lead\'s side of the court from the endline to the free throw line extended. The Trail\'s area (blue) covers the rest of the half court.</figcaption></figure></section>';
-  h += '<section class="figure"><figure class="court-box" style="margin:0">'+DIAGRAMS[track]()+'<figcaption>'+c.caption+'</figcaption></figure><div class="legend">';
+  h += '<section class="figure"><figure class="court-box" style="margin:0">'+(track==="three" ? '<img src="img/pca-areas-3p.jpg" alt="Half court split into the three primary coverage areas: the Lead\'s area (orange), the Center\'s weak side (green), and the Trail\'s area (blue).">' : DIAGRAMS[track]())+'<figcaption>'+c.caption+'</figcaption></figure><div class="legend">';
   c.officials.forEach(function(o){ h += '<div class="key"><span class="chip '+o[0]+'">'+o[0]+'</span><b>'+o[1]+'</b><p>'+o[2]+'</p></div>'; });
   h += '</div></section>';
   h += '<section class="section"><h2>Who has what</h2><div class="table-wrap"><table><thead><tr><th>Official</th><th>Primary coverage</th><th>Boundary lines</th><th>Watch for</th></tr></thead><tbody>';
@@ -1613,15 +2248,15 @@ function viewBefore(track){
   var h = '<section class="hero"><span class="eyebrow">Game prep</span><h1>Before the Game</h1>'+
     '<p class="principle">'+c.principle+'</p></section>';
   h += '<p class="draft">Draft content for review. Check each point against the current NFHS Basketball Officials Manual and your IAABO board\'s refresher before publishing.</p>';
-  h += '<section class="figure"><figure class="court-box" style="margin:0"><img src="img/pregame-conference.jpg" alt="2 officials in striped shirts discussing a whiteboard pregame agenda in a locker room"><figcaption>'+c.caption+'</figcaption></figure><div class="legend">';
-  c.officials.forEach(function(o){ h += '<div class="key"><span class="chip '+o[0]+'">'+o[0]+'</span><b>'+o[1]+'</b><p>'+o[2]+'</p></div>'; });
-  h += '</div></section>';
+  var keys = c.officials.map(function(o){ return '<div class="key"><span class="chip '+o[0]+'">'+o[0]+'</span><b>'+o[1]+'</b><p>'+o[2]+'</p></div>'; }).join("");
+  if(c.caption) h += '<section class="figure"><figure class="court-box" style="margin:0"><img src="img/pregame-conference.jpg" alt="2 officials in striped shirts discussing a whiteboard pregame agenda in a locker room"><figcaption>'+c.caption+'</figcaption></figure><div class="legend">'+keys+'</div></section>';
+  else h += '<section class="section"><h2>The crew</h2><div class="legend trio">'+keys+'</div></section>';
   h += '<section class="section"><h2>Who has what</h2><div class="table-wrap"><table><thead><tr><th>Official</th><th>Pregame conference</th><th>Equipment &amp; table</th><th>Responsible for</th></tr></thead><tbody>';
-  var names = {R:"Referee",U:"Umpire"}, col={R:"var(--trail)",U:"var(--lead)"};
+  var names = {R:"Referee",U:"Umpire",U1:"Umpire 1",U2:"Umpire 2"}, col={R:"var(--trail)",U:"var(--lead)",U1:"var(--lead)",U2:"var(--center)"};
   c.duties.forEach(function(d){ h += '<tr><td><i style="background:'+col[d[0]]+'"></i>'+names[d[0]]+'</td><td>'+d[1]+'</td><td>'+d[2]+'</td><td>'+d[3]+'</td></tr>'; });
   h += '</tbody></table></div></section>';
   h += '<section class="section"><h2>Arrival to tip</h2><ol class="timeline">'+c.timeline.map(function(r){return '<li><span class="when">'+r[0]+'</span><div><b>'+r[1]+'</b><p>'+r[2]+'</p></div></li>'}).join("")+'</ol></section>';
-  h += '<section class="section"><h2>Pregame conference agenda</h2><p>Cover each area for a two-person crew. Spend the most time on what this game is likely to bring.</p><div class="agenda">'+c.agenda.map(function(a){return '<div><h3>'+a[0]+'</h3><ul>'+a[1].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>'}).join("")+'</div></section>';
+  h += '<section class="section"><h2>Pregame conference agenda</h2><p>Cover each area for a '+(track==="three"?"three":"two")+'-person crew. Spend the most time on what this game is likely to bring.</p><div class="agenda">'+c.agenda.map(function(a){return '<div><h3>'+a[0]+'</h3><ul>'+a[1].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>'}).join("")+'</div></section>';
   h += '<section class="section"><h2>Common mistakes</h2><ul class="list miss">'+c.miss.map(function(r){return '<li><span>'+r+'</span></li>'}).join("")+'</ul></section>';
   h += '<section class="note"><span class="eyebrow">IAABO vs NFHS</span><p>IAABO teaches from the NFHS officials manual. Many IAABO boards also set their own arrival times and pregame expectations. Add your board\'s requirements here.</p></section>';
   h += '<section class="section"><h2>Check yourself</h2><div class="quiz">'+c.quiz.map(function(q,i){return '<details id="qb-'+track+'-'+i+'"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("")+'</div></section>';
@@ -1646,6 +2281,7 @@ function viewStaged(track, c, o){
     var figHTML = function(f){var media = typeof f[0]==="function" ? f[0]() : '<img src="img/'+f[0]+'" alt="'+f[1]+'" loading="lazy">'; return '<figure class="court-box">'+(f[2]?'<h3 style="padding-bottom:8px">'+f[2]+'</h3>':'')+media+'<figcaption>'+f[1]+'</figcaption></figure>'};
     if(st.figGroups) h += st.figGroups.map(function(g){return '<div class="subgroup"><div class="subhead"><span class="chip '+g.key+'">'+g.key+'</span><h3>'+g.title+'</h3></div><div class="shots'+(g.figs.length>2?' three':'')+'">'+g.figs.map(figHTML).join("")+'</div></div>'}).join("");
     if(figs.length) h += '<div class="shots'+(figs.length>2?' three':'')+'">'+figs.map(function(f){var media = typeof f[0]==="function" ? f[0]() : '<img src="img/'+f[0]+'" alt="'+f[1]+'" loading="lazy">'; return '<figure class="court-box">'+(f[2]?'<h3 style="padding-bottom:8px">'+f[2]+'</h3>':'')+media+'<figcaption>'+f[1]+'</figcaption></figure>'}).join("")+'</div>';
+    if(st.planned) h += '<div class="shots'+(st.planned.length>2?' three':(st.planned.length===1?' solo':''))+'">'+st.planned.map(function(p){return '<figure class="court-box planned"><div class="ph">Diagram coming soon</div><figcaption>'+p+'</figcaption></figure>'}).join("")+'</div>';
     if(st.cards) h += '<div class="agenda">'+st.cards.map(function(c){return '<div><h3>'+c[0]+'</h3><p style="color:var(--muted);font-size:.95rem">'+c[1]+'</p></div>'}).join("")+'</div>';
     if(st.table) h += '<h3>'+st.table.title+'</h3><div class="table-wrap"><table class="plain"><thead><tr>'+st.table.head.map(function(x){return '<th>'+x+'</th>'}).join("")+'</tr></thead><tbody>'+st.table.rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>';
     if(st.exceptions) h += '<div class="note exc"><h3>'+st.exceptions.title+'</h3><ul class="list">'+st.exceptions.items.map(function(x){return '<li><span><b>'+x[0]+':</b> '+x[1]+'</span></li>'}).join("")+'</ul></div>';
@@ -1750,6 +2386,9 @@ function route(){
   else if(hash==="two-jump"){ store("crewTrack","two"); html = viewJump("two"); }
   else if(hash==="two-pregame"){ store("crewTrack","two"); html = viewOnCourt("two"); }
   else if(hash==="two-before"){ store("crewTrack","two"); html = viewBefore("two"); }
+  else if(hash==="three-pregame"){ store("crewTrack","three"); html = viewOnCourt("three"); }
+  else if(hash==="three-before"){ store("crewTrack","three"); html = viewBefore("three"); }
+  else if(/^three-/.test(hash) && THREE_PAGES[hash.slice(6)]){ store("crewTrack","three"); html = viewThreeTopic(hash.slice(6)); }
   else if(/^(two|three)-/.test(hash)){ var tk = hash.split("-")[0]; html = viewTrack(tk, hash.slice(tk.length+1)); }
   else { html = viewHome(); }
   app.innerHTML = html;
@@ -1764,7 +2403,7 @@ function route(){
   routed = true;
 }
 var routed = false;
-var IMG_DIMS = {"backcourt-endline-throwin.jpg":[1400,946],"backcourt-press-2p.jpg":[1400,1261],"crew-2.jpg":[478,711],"crew-3.jpg":[577,708],"drive-lead-2p.jpg":[1400,1261],"drive-trail-2p.jpg":[1400,1261],"foul-admin.jpg":[1600,813],"ft-initial-2p.jpg":[1400,1261],"ft-lead-2p.jpg":[1400,1261],"ft-trail-2p.jpg":[1400,1261],"held-ball-admin.jpg":[1600,813],"jb-backcourt.jpg":[1400,946],"jb-left.jpg":[1400,1077],"jb-photo.jpg":[1400,1120],"jb-positions.jpg":[1400,1077],"jb-right.jpg":[1400,1077],"lead-endline-throwin.jpg":[1323,1189],"lead-offball-2p.jpg":[1400,1261],"lead-sideline-throwin.jpg":[1323,1189],"lines-2p.jpg":[2356,2122],"oob-spots.jpg":[1326,986],"pca-2p.jpg":[1400,1261],"pca-areas-2p.jpg":[1400,1261],"pg-captains-diagram.jpg":[1400,1077],"pg-captains-photo.jpg":[1312,1199],"pg-table-diagram.jpg":[1400,1077],"pg-table-photo.jpg":[1254,1254],"pg-warmup-diagram.jpg":[1400,1077],"pg-warmup-photo.jpg":[1254,1254],"pregame-conference.jpg":[1400,1120],"report-call.jpg":[1312,1199],"report-table.jpg":[1400,933],"shot-lead-2p.jpg":[1400,1261],"shot-trail-2p.jpg":[1400,1261],"tech-throwin.jpg":[1400,946],"three-point-2p.jpg":[1024,922],"throwin-spots.jpg":[2448,1834],"throwin-zones.jpg":[2448,1834],"trail-offball-2p.jpg":[1400,1261],"trail-sideline-throwin.jpg":[1323,1189],"violation-admin.jpg":[1600,813]};
+var IMG_DIMS = {"pca-areas-3p.jpg":[1400,1261],"drive-trail-3p.jpg":[1400,1261],"drive-center-3p.jpg":[1400,1261],"drive-endline-3p.jpg":[1400,1261],"backcourt-endline-throwin.jpg":[1400,946],"backcourt-press-2p.jpg":[1400,1261],"crew-2.jpg":[478,711],"crew-3.jpg":[577,708],"drive-lead-2p.jpg":[1400,1261],"drive-trail-2p.jpg":[1400,1261],"foul-admin.jpg":[1600,813],"ft-initial-2p.jpg":[1400,1261],"ft-lead-2p.jpg":[1400,1261],"ft-trail-2p.jpg":[1400,1261],"held-ball-admin.jpg":[1600,813],"jb-backcourt.jpg":[1400,946],"jb-left.jpg":[1400,1077],"jb-photo.jpg":[1400,1120],"jb-positions.jpg":[1400,1077],"jb-right.jpg":[1400,1077],"lead-endline-throwin.jpg":[1323,1189],"lead-offball-2p.jpg":[1400,1261],"lead-sideline-throwin.jpg":[1323,1189],"lines-2p.jpg":[2356,2122],"oob-spots.jpg":[1326,986],"pca-2p.jpg":[1400,1261],"pca-areas-2p.jpg":[1400,1261],"pg-captains-diagram.jpg":[1400,1077],"pg-captains-photo.jpg":[1312,1199],"pg-table-diagram.jpg":[1400,1077],"pg-table-photo.jpg":[1254,1254],"pg-warmup-diagram.jpg":[1400,1077],"pg-warmup-photo.jpg":[1254,1254],"pregame-conference.jpg":[1400,1120],"report-call.jpg":[1312,1199],"report-table.jpg":[1400,933],"shot-lead-2p.jpg":[1400,1261],"shot-trail-2p.jpg":[1400,1261],"tech-throwin.jpg":[1400,946],"three-point-2p.jpg":[1024,922],"throwin-spots.jpg":[2448,1834],"throwin-zones.jpg":[2448,1834],"trail-offball-2p.jpg":[1400,1261],"trail-sideline-throwin.jpg":[1323,1189],"violation-admin.jpg":[1600,813]};
 function sizeImages(){
   var first = true, firstShots = app.querySelector("#stage-1 > .shots");
   app.querySelectorAll("img").forEach(function(img){
