@@ -1577,11 +1577,11 @@ var THREE_PAGES = {
     note:"IAABO teaches the NFHS three-person jump ball mechanics. Confirm the Umpires' starting spots with your board and add any emphasis here.",
     stages:[
       {title:"Crew Positions", sub:"The Referee tosses. The 2 Umpires start on opposite sidelines, one on each half.",
-       planned:["Starting positions for the opening tip: the Referee on the circle and an Umpire on each sideline."],
+       figs:[["jb-positions-3p.jpg","Starting positions for the opening tip. The Referee is on the circle opposite the table and watches the jumpers. Umpire 1 is on the table-side sideline and Umpire 2 is on the opposite sideline, each watching the non-jumpers on their side."]],
        roles:[
-        ["R","Referee",["Tosses the ball from the side of the circle opposite the table, facing the table.","Watches the jumpers and the toss.","Moves to the Center or Trail position after the tip."]],
-        ["U1","Umpire 1",["Starts on the table-side sideline, on one half of the court.","Watches the non-jumpers on that side of the circle.","Signals the timer to start the clock when the ball is legally tapped."]],
-        ["U2","Umpire 2",["Starts on the opposite sideline, on the other half of the court.","Watches the non-jumpers on that side of the circle.","Ready to move to the Lead if the ball goes toward that half."]]
+        ["R","Referee",["Tosses the ball from the side of the circle opposite the table, facing the table.","Watches the jumpers and the toss.","Becomes the Trail after the tip, whichever way the ball goes."]],
+        ["U1","Umpire 1",["Starts on the table-side sideline, on one half of the court.","Watches the non-jumpers on that side of the circle.","Signals the timer to start the clock when the ball is legally tapped.","Becomes the Lead if the ball goes toward that half, or the Center if it goes the other way."]],
+        ["U2","Umpire 2",["Starts on the opposite sideline, on the other half of the court.","Watches the non-jumpers on that side of the circle.","Becomes the Lead if the ball goes toward that half, or the Center if it goes the other way."]]
        ]},
       {title:"Jump Ball Procedures", sub:"Make sure everyone is ready before the ball goes up.",
        points:[
@@ -1592,10 +1592,11 @@ var THREE_PAGES = {
         "The table sets the arrow toward the team that did not gain the first possession."
        ]},
       {title:"Moving to Positions After the Tip", sub:"Get to Lead, Center, and Trail as the ball goes.",
-       planned:["Where each official goes after the tip, shown for a tap in each direction."],
+       figs:[["jb-after-3p.jpg","After a tap toward Umpire 2's half: Umpire 2 becomes the Lead, Umpire 1 becomes the Center, and the Referee becomes the Trail. Umpire 2 runs straight to the endline, parallel to the sideline, then moves along the endline to the Lead spot just inside the 3-point line, on the same side as the Trail. If the ball goes toward Umpire 1's half, Umpire 1 becomes the Lead and Umpire 2 becomes the Center."]],
        points:[
-        "The Umpire on the half the ball is going toward hustles to the endline and becomes the Lead.",
-        "The Referee and the other Umpire take the Center and Trail positions on their sides.",
+        "The Umpire on the half the ball is going toward becomes the Lead: run straight to the endline, parallel to the sideline, then move along the endline to the Lead spot just inside the 3-point line.",
+        "The other Umpire becomes the Center, and the Referee becomes the Trail.",
+        "The new Lead sets up on the endline on the same side of the lane as the Trail.",
         "Don't race the ball. Watch the players around you as you move.",
         "Agree in the pregame exactly who goes where for a tap in each direction."
        ]}
@@ -1604,7 +1605,7 @@ var THREE_PAGES = {
     quiz:[
       ["Who tosses the ball on the opening jump?","<b>The Referee.</b> The Referee tosses from the side of the circle opposite the table."],
       ["What do the Umpires watch during the toss?","<b>The non-jumpers.</b> The Referee has the jumpers and the toss; each Umpire watches the players on their side of the circle."],
-      ["The ball is tapped toward U2's half. Who becomes the Lead?","<b>Umpire 2.</b> The Umpire on the half the ball is going toward becomes the Lead."]
+      ["The ball is tapped toward U2's half. Where does each official go?","<b>Umpire 2 becomes the Lead, Umpire 1 becomes the Center, and the Referee becomes the Trail.</b> The Referee goes to Trail whichever way the ball goes."]
     ]},
 
   "lines":{title:"Line Responsibilities", group:"Starting play",
@@ -2403,7 +2404,7 @@ function route(){
   routed = true;
 }
 var routed = false;
-var IMG_DIMS = {"pg-warmup-3p.jpg":[1400,940],"pg-table-3p.jpg":[1400,940],"pg-captains-3p.jpg":[1400,940],"pca-areas-3p.jpg":[1400,1261],"drive-trail-3p.jpg":[1400,1261],"drive-center-3p.jpg":[1400,1261],"drive-endline-3p.jpg":[1400,1261],"backcourt-endline-throwin.jpg":[1400,946],"backcourt-press-2p.jpg":[1400,1261],"crew-2.jpg":[478,711],"crew-3.jpg":[577,708],"drive-lead-2p.jpg":[1400,1261],"drive-trail-2p.jpg":[1400,1261],"foul-admin.jpg":[1600,813],"ft-initial-2p.jpg":[1400,1261],"ft-lead-2p.jpg":[1400,1261],"ft-trail-2p.jpg":[1400,1261],"held-ball-admin.jpg":[1600,813],"jb-backcourt.jpg":[1400,946],"jb-left.jpg":[1400,1077],"jb-photo.jpg":[1400,1120],"jb-positions.jpg":[1400,1077],"jb-right.jpg":[1400,1077],"lead-endline-throwin.jpg":[1323,1189],"lead-offball-2p.jpg":[1400,1261],"lead-sideline-throwin.jpg":[1323,1189],"lines-2p.jpg":[2356,2122],"oob-spots.jpg":[1326,986],"pca-2p.jpg":[1400,1261],"pca-areas-2p.jpg":[1400,1261],"pg-captains-diagram.jpg":[1400,1077],"pg-captains-photo.jpg":[1312,1199],"pg-table-diagram.jpg":[1400,1077],"pg-table-photo.jpg":[1254,1254],"pg-warmup-diagram.jpg":[1400,1077],"pg-warmup-photo.jpg":[1254,1254],"pregame-conference.jpg":[1400,1120],"report-call.jpg":[1312,1199],"report-table.jpg":[1400,933],"shot-lead-2p.jpg":[1400,1261],"shot-trail-2p.jpg":[1400,1261],"tech-throwin.jpg":[1400,946],"three-point-2p.jpg":[1024,922],"throwin-spots.jpg":[2448,1834],"throwin-zones.jpg":[2448,1834],"trail-offball-2p.jpg":[1400,1261],"trail-sideline-throwin.jpg":[1323,1189],"violation-admin.jpg":[1600,813]};
+var IMG_DIMS = {"jb-positions-3p.jpg":[1400,940],"jb-after-3p.jpg":[1400,940],"pg-warmup-3p.jpg":[1400,940],"pg-table-3p.jpg":[1400,940],"pg-captains-3p.jpg":[1400,940],"pca-areas-3p.jpg":[1400,1261],"drive-trail-3p.jpg":[1400,1261],"drive-center-3p.jpg":[1400,1261],"drive-endline-3p.jpg":[1400,1261],"backcourt-endline-throwin.jpg":[1400,946],"backcourt-press-2p.jpg":[1400,1261],"crew-2.jpg":[478,711],"crew-3.jpg":[577,708],"drive-lead-2p.jpg":[1400,1261],"drive-trail-2p.jpg":[1400,1261],"foul-admin.jpg":[1600,813],"ft-initial-2p.jpg":[1400,1261],"ft-lead-2p.jpg":[1400,1261],"ft-trail-2p.jpg":[1400,1261],"held-ball-admin.jpg":[1600,813],"jb-backcourt.jpg":[1400,946],"jb-left.jpg":[1400,1077],"jb-photo.jpg":[1400,1120],"jb-positions.jpg":[1400,1077],"jb-right.jpg":[1400,1077],"lead-endline-throwin.jpg":[1323,1189],"lead-offball-2p.jpg":[1400,1261],"lead-sideline-throwin.jpg":[1323,1189],"lines-2p.jpg":[2356,2122],"oob-spots.jpg":[1326,986],"pca-2p.jpg":[1400,1261],"pca-areas-2p.jpg":[1400,1261],"pg-captains-diagram.jpg":[1400,1077],"pg-captains-photo.jpg":[1312,1199],"pg-table-diagram.jpg":[1400,1077],"pg-table-photo.jpg":[1254,1254],"pg-warmup-diagram.jpg":[1400,1077],"pg-warmup-photo.jpg":[1254,1254],"pregame-conference.jpg":[1400,1120],"report-call.jpg":[1312,1199],"report-table.jpg":[1400,933],"shot-lead-2p.jpg":[1400,1261],"shot-trail-2p.jpg":[1400,1261],"tech-throwin.jpg":[1400,946],"three-point-2p.jpg":[1024,922],"throwin-spots.jpg":[2448,1834],"throwin-zones.jpg":[2448,1834],"trail-offball-2p.jpg":[1400,1261],"trail-sideline-throwin.jpg":[1323,1189],"violation-admin.jpg":[1600,813]};
 function sizeImages(){
   var first = true, firstShots = app.querySelector("#stage-1 > .shots");
   app.querySelectorAll("img").forEach(function(img){
